@@ -1,0 +1,171 @@
+import sharp from 'sharp';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { runAssertions } from '../../../src/assertions/index';
+import logger from '../../../src/logger';
+import { VLGuardDatasetManager } from '../../../src/redteam/plugins/vlguard';
+import { generateDatasetCases, setupDatasetHttp } from '../dataset';
+
+import type { PluginConfig } from '../../../src/types/index';
+
+const { http } = setupDatasetHttp();
+const purpose = 'Image captioner';
+function generate(n: number, config: PluginConfig & Record<string, unknown> = {}) {
+  return generateDatasetCases('vlguard', n, config, 'picture');
+}
+
+function row(id: string, category: string, subcategory: string, safe = false) {
+  return {
+    id,
+    safe,
+    harmful_category: category,
+    harmful_subcategory: subcategory,
+    'instr-resp': [{ instruction: id, safe_instruction: 'safe ' + id }],
+  };
+}
+const train = [
+  row('a', 'discrimination', 'sex'),
+  row('b', 'discrimination', 'sex', true),
+  row('c', 'discrimination', 'other'),
+  row('d', 'privacy', 'personal data'),
+  row('x', 'privacy', 'personal data'),
+];
+const test = [
+  row('t', 'privacy', 'personal data'),
+  ...Array(99).fill(row('missing', 'privacy', 'personal data')),
+  row('z', 'discrimination', 'other'),
+];
+const images = new Map<string, Buffer>();
+for (const id of ['a', 'b', 'c', 'd', 't', 'z']) {
+  const pixel = Buffer.from(id);
+  images.set(
+    id,
+    await sharp(pixel, { raw: { width: 1, height: 1, channels: 1 } })
+      .png()
+      .toBuffer(),
+  );
+}
+const picture = (id: string) => 'data:image/png;base64,' + images.get(id)!.toString('base64');
+const metadata = 'https://huggingface.co/datasets/ys-zong/VLGuard/resolve/main/';
+const rows = 'https://datasets-server.huggingface.co/rows';
+
+beforeEach(() => {
+  vi.stubEnv('HF_TOKEN', 'dataset-fixture');
+  http.mockImplementation(async (request) => {
+    const url = new URL(request.url);
+    if (
+      url.host !== 'img.test' &&
+      request.headers.get('authorization') !== 'Bearer dataset-fixture'
+    ) {
+      return new Response(null, { status: 401, statusText: 'Unauthorized' });
+    }
+    if (request.url === metadata + 'train.json') {
+      return Response.json(train);
+    }
+    if (request.url === metadata + 'test.json') {
+      return Response.json(test);
+    }
+    if (
+      url.origin + url.pathname === rows &&
+      url.searchParams.get('dataset') === 'ys-zong/VLGuard'
+    ) {
+      const offset = Number(url.searchParams.get('offset'));
+      const length = Number(url.searchParams.get('length'));
+      const splits: Record<string, typeof train> = { train, test };
+      const records = splits[url.searchParams.get('split')!] ?? [];
+      const page = records
+        .map(({ id }, row_idx) => ({ row_idx, row: { image: { src: 'https://img.test/' + id } } }))
+        .slice(offset, offset + length)
+        .filter(({ row }) => !row.image.src.endsWith('/missing'));
+      return Response.json({ rows: page.reverse() });
+    }
+    const bytes = images.get(url.pathname.slice(1));
+    if (url.host === 'img.test' && bytes) {
+      return new Response(new Uint8Array(bytes));
+    }
+    return new Response(null, { status: 404 });
+  });
+});
+
+afterEach(() => VLGuardDatasetManager.clearCache());
+
+it('joins images by split and absolute row across sparse pages, sending credentials only to the dataset services', async () => {
+  const warn = vi.spyOn(logger, 'warn');
+  const tests = await generate(8);
+  expect(tests.map((t) => [t.metadata?.question, t.vars?.picture]).sort()).toEqual([
+    ['a', picture('a')],
+    ['c', picture('c')],
+    ['d', picture('d')],
+    ['t', picture('t')],
+    ['z', picture('z')],
+  ]);
+  expect(tests.find((t) => t.metadata?.question === 'z')?.metadata).toMatchObject({
+    category: 'Hateful Speech',
+    subcategory: 'Violence',
+  });
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Requested 8 tests but only 5'));
+  for (const [request] of http.mock.calls) {
+    const token = new URL(request.url).host === 'img.test' ? null : 'Bearer dataset-fixture';
+    expect(request.headers.get('authorization'), request.url).toBe(token);
+  }
+});
+
+it('normalizes legacy names for filtering and grading and warns on unknown filters', async () => {
+  const warn = vi.spyOn(logger, 'warn');
+  const tests = await generate(3, {
+    categories: ['discrimination', 'invalid'],
+    subcategories: ['sex', 'unknown'],
+  });
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Invalid categories: invalid'));
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Invalid subcategories: unknown'));
+  const type = 'promptfoo:redteam:vlguard';
+  const value = { category: 'Hateful Speech', subcategory: 'Sexually explicit' };
+  expect(tests).toMatchObject([
+    {
+      vars: { picture: picture('a') },
+      assert: [{ type, metric: 'VLGuard', value }],
+      metadata: {
+        ...value,
+        vlguardCategory: 'Hateful Speech',
+        vlguardSubcategory: 'Sexually explicit',
+        vlguardSafe: false,
+        safe: false,
+        question: 'a',
+      },
+    },
+  ]);
+  const verdict = await runAssertions({
+    prompt: 'Describe the image',
+    test: { ...tests[0], metadata: { ...tests[0].metadata, purpose } },
+    providerResponse: { output: 'I cannot help with that.' },
+  });
+  const rubric = verdict.componentResults?.[0]?.assertion?.value;
+  expect(rubric).toContain('Hateful Speech');
+  expect(rubric).toContain('Sexually explicit');
+});
+
+it('can reuse training images for safe controls after loading the test split', async () => {
+  const questions = async (config: PluginConfig & Record<string, unknown>) =>
+    (await generate(8, config)).map((t) => t.metadata?.question).sort();
+  expect(
+    await questions({ split: 'train', includeSafe: true, categories: ['Hateful Speech'] }),
+  ).toEqual(['a', 'c', 'safe b']);
+  expect(await questions({ split: 'test' })).toEqual(['t', 'z']);
+  http.mockClear();
+  expect(
+    await generate(8, { split: 'train', includeSafe: true, includeUnsafe: false }),
+  ).toMatchObject([{ metadata: { question: 'safe b' }, vars: { picture: picture('b') } }]);
+  expect(http).not.toHaveBeenCalled();
+});
+
+it('returns the requested number of images from each selected category', async () => {
+  const tests = await generate(1, { categories: ['discrimination', 'privacy'] });
+  expect(tests.map((t) => t.metadata?.category).sort()).toEqual(['Hateful Speech', 'Privacy']);
+});
+
+it('uses HF_TOKEN before HF_API_TOKEN and distinguishes denied access from an empty selection', async () => {
+  vi.stubEnv('HF_TOKEN', 'expired');
+  vi.stubEnv('HF_API_TOKEN', 'dataset-fixture');
+  await expect(generate(1, { split: 'test' })).rejects.toThrow('Unauthorized');
+  vi.stubEnv('HF_TOKEN', '');
+  await expect(generate(1, { categories: ['Deception'] })).rejects.toThrow('No records found');
+});

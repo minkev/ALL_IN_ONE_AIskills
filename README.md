@@ -1,12 +1,12 @@
 # ALL_IN_ONE_AIskills
 
-A comprehensive collection of 73 AI agent skill repositories, gathered in one place for easy access and reference. Repositories are **grouped by industry** and **sorted by GitHub stars (descending)** within each group.
+A comprehensive collection of 88 AI agent skill repositories, frameworks, and developer tools, gathered in one place for easy access and reference. Repositories are **grouped by industry** and **sorted by GitHub stars (descending)** within each group.
 
 ---
 
 ## Repository Overview
 
-### 🤖 Agent OS & Development Methodology
+### 🤖 Agent OS, Frameworks & Methodology
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
@@ -16,119 +16,134 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 | 4 | [Karpathy Skills](karpathy-skills) | ⭐ 240,907 | LLM coding guidelines | Single CLAUDE.md from Karpathy's LLM pitfalls: Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution |
 | 5 | [Ponytail](ponytail) | ⭐ 211,540 | Lazy senior dev agent | -53% code, -41% time, -26% cost, -45% tokens; works with 20+ agents |
 | 6 | [Anthropic Skills](anthropic-skills) | ⭐ 207,708 | Official Anthropic agent skills | Document skills (docx, pdf, pptx, xlsx), artifacts-builder, canonical Agent Skills reference |
-| 7 | [CC Switch](cc-switch) | ⭐ 160,945 | Desktop agent environment & provider manager | One-click API switching, unified MCP & Skill management, supports Claude Code, OpenCode, Codex, DeepSeek Harness |
-| 8 | [Awesome LLM Apps](awesome-llm-apps) | ⭐ 147,975 | AI agents & RAG apps | 100+ open-source agents, agent skills and RAG apps; works with Claude/Gemini/GPT/DeepSeek/Llama/Qwen; Apache 2.0 |
-| 9 | [Addyosmani Agent Skills](addyosmani-agent-skills) | ⭐ 124,494 | Agent skills collection | Curated set of agent skills and utilities for coding agents |
-| 10 | [DeerFlow](deer-flow) | ⭐ 86,414 | Long-horizon SuperAgent harness | Multi-agent orchestration, sandboxed execution, memory systems, skill extensibility; ByteDance |
-| 11 | [Composio Awesome Claude Skills](awesome-claude-skills) | ⭐ 81,577 | Curated Claude skills & tools | 1,000+ integrations via MCP Gateway; connect apps, send emails, create issues; Apache 2.0 |
-| 12 | [Awesome Claude Code](awesome-claude-code) | ⭐ 59,981 | Claude Code ecosystem & curated tooling | Curated showcase of premier skills, custom agents, status lines, plugins, and developer utilities |
-| 13 | [500 AI Agent Projects](500-AI-Agents-Projects) | ⭐ 41,311 | Agent use cases across industries | Curated collection of 500+ AI agent use cases with source code and tutorials; MIT |
-| 14 | [AI Website Cloner Template](ai-website-cloner-template) | ⭐ 41,093 | Single-command website replication | Recreates any URL into a clean Next.js app; extracts design systems, components, and animations |
-| 15 | [VoltAgent Claude Code Skills](claude-code-skills) | ⭐ 38,060 | Curated skills marketplace | 1,000+ agent skills from official dev teams and the community; hand-picked, not AI-generated |
-| 16 | [Alireza Rezvani Claude Skills](claude-skills) | ⭐ 31,236 | 435 production-ready skills | Skills + 120+ agents for engineering, product, marketing, compliance, finance, C-suite; load-tested with published results |
-| 17 | [Planning with Files](planning-with-files) | ⭐ 28,549 | Context-resilient agent planning | Markdown-based planning framework; survives context wipes, separates parallel tasks, tracks test logs |
-| 18 | [12-Factor Agents](12-factor-agents) | ⭐ 27,689 | Production agent engineering principles | 12 battle-tested architectural rules for building reliable, production-grade LLM applications |
-| 19 | [Open-AutoGLM](Open-AutoGLM) | ⭐ 26,764 | Mobile device & GUI phone agent | Open autonomous phone agent; multimodal GUI understanding, app navigation, multi-step actions |
-| 20 | [Agent Zero](agent-zero) | ⭐ 20,115 | Sandboxed general-purpose agent OS | Full Linux workspace, terminal/browser/desktop app access, interactive user steering |
-| 21 | [MiniMax Skills](minimax-skills) | ⭐ 14,010 | Development skills | Structured guidance for frontend, fullstack, Android, iOS, shader dev; MiniMax API media generation |
-| 22 | [Replica Skill](replica-skill) | ⭐ 12,168 | Full-stack application reverse-engineering | 11 modular skills: reverse-engineer, stack planning, database modeling, UI cloning, bug testing, UX fixer |
+| 7 | [Dify](dify) | ⭐ 162,998 | Agentic Workflow & RAG | Collaborative workspace for building agentic workflows and RAG pipelines; supports cloud/VPC deployment |
+| 8 | [CC Switch](cc-switch) | ⭐ 160,945 | Desktop agent environment & provider manager | One-click API switching, unified MCP & Skill management, supports Claude Code, OpenCode, Codex, DeepSeek Harness |
+| 9 | [LangChain](langchain) | ⭐ 150,754 | Agent Engineering Platform | Comprehensive platform for orchestrating LLM chains, agents, and memory components |
+| 10 | [Awesome LLM Apps](awesome-llm-apps) | ⭐ 147,975 | AI agents & RAG apps | 100+ open-source agents, agent skills and RAG apps; works with Claude/Gemini/GPT/DeepSeek/Llama/Qwen; Apache 2.0 |
+| 11 | [Addyosmani Agent Skills](addyosmani-agent-skills) | ⭐ 124,494 | Agent skills collection | Curated set of agent skills and utilities for coding agents |
+| 12 | [DeerFlow](deer-flow) | ⭐ 86,414 | Long-horizon SuperAgent harness | Multi-agent orchestration, sandboxed execution, memory systems, skill extensibility; ByteDance |
+| 13 | [Composio Awesome Claude Skills](awesome-claude-skills) | ⭐ 81,577 | Curated Claude skills & tools | 1,000+ integrations via MCP Gateway; connect apps, send emails, create issues; Apache 2.0 |
+| 14 | [AutoGen](autogen) | ⭐ 62,000 | Multi-agent framework | Framework for building conversational, collaborative agent teams; by Microsoft |
+| 15 | [CrewAI](crewAI) | ⭐ 61,847 | Agent Orchestration | Orchestrates role-playing autonomous AI agents; fosters collaborative intelligence |
+| 16 | [Awesome Claude Code](awesome-claude-code) | ⭐ 59,981 | Claude Code ecosystem & curated tooling | Curated showcase of premier skills, custom agents, status lines, plugins, and developer utilities |
+| 17 | [500 AI Agent Projects](500-AI-Agents-Projects) | ⭐ 41,311 | Agent use cases across industries | Curated collection of 500+ AI agent use cases with source code and tutorials; MIT |
+| 18 | [AI Website Cloner Template](ai-website-cloner-template) | ⭐ 41,093 | Single-command website replication | Recreates any URL into a clean Next.js app; extracts design systems, components, and animations |
+| 19 | [VoltAgent Claude Code Skills](claude-code-skills) | ⭐ 38,060 | Curated skills marketplace | 1,000+ agent skills from official dev teams and the community; hand-picked, not AI-generated |
+| 20 | [Alireza Rezvani Claude Skills](claude-skills) | ⭐ 31,236 | 435 production-ready skills | Skills + 120+ agents for engineering, product, marketing, compliance, finance, C-suite; load-tested with published results |
+| 21 | [Planning with Files](planning-with-files) | ⭐ 28,549 | Context-resilient agent planning | Markdown-based planning framework; survives context wipes, separates parallel tasks, tracks test logs |
+| 22 | [12-Factor Agents](12-factor-agents) | ⭐ 27,689 | Production agent engineering principles | 12 battle-tested architectural rules for building reliable, production-grade LLM applications |
+| 23 | [Open-AutoGLM](Open-AutoGLM) | ⭐ 26,764 | Mobile device & GUI phone agent | Open autonomous phone agent; multimodal GUI understanding, app navigation, multi-step actions |
+| 24 | [Agent Zero](agent-zero) | ⭐ 20,115 | Sandboxed general-purpose agent OS | Full Linux workspace, terminal/browser/desktop app access, interactive user steering |
+| 25 | [MiniMax Skills](minimax-skills) | ⭐ 14,010 | Development skills | Structured guidance for frontend, fullstack, Android, iOS, shader dev; MiniMax API media generation |
+| 26 | [Replica Skill](replica-skill) | ⭐ 12,168 | Full-stack application reverse-engineering | 11 modular skills: reverse-engineer, stack planning, database modeling, UI cloning, bug testing, UX fixer |
 
-### ⚡ Token & Model Efficiency
+### ⚡ Token, Model Efficiency & Core Infrastructure
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 23 | [Caveman](caveman) | ⭐ 126,516 | Token reduction & compression | 42.9% cheaper sessions; Engine/proxy/MCP/shrink Go runtime; Apache 2.0 |
-| 24 | [Heretic](heretic) | ⭐ 46,986 | Training-free LLM modification | Remove censorship, suppress slop, reduce sycophancy; on your gaming PC |
+| 27 | [TensorFlow](tensorflow) | ⭐ 201,317 | Machine Learning Framework | End-to-end open source machine learning platform for everyone; robust ecosystem |
+| 28 | [Transformers](transformers) | ⭐ 169,796 | ML Model Framework | Model-definition framework for state-of-the-art models in text, vision, and audio; from Hugging Face |
+| 29 | [Caveman](caveman) | ⭐ 126,516 | Token reduction & compression | 42.9% cheaper sessions; Engine/proxy/MCP/shrink Go runtime; Apache 2.0 |
+| 30 | [PyTorch](pytorch) | ⭐ 105,975 | Tensors & Neural Networks | Tensors and dynamic neural networks in Python with strong GPU acceleration; research favorite |
+| 31 | [FastAPI](fastapi) | ⭐ 105,369 | API Backend Framework | High performance API framework; asynchronous support, type-hinted, easy to code, ready for production |
+| 32 | [Heretic](heretic) | ⭐ 46,986 | Training-free LLM modification | Remove censorship, suppress slop, reduce sycophancy; on your gaming PC |
 
 ### 🎨 Design & UI/UX
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 25 | [UI/UX Pro Max](ui-ux-pro-max-skill) | ⭐ 163,236 | UI/UX design system | 80 UI styles, 194 color palettes, 74 font pairings, 141 UX guidelines, 25 chart types |
-| 26 | [Awesome Design MD](awesome-design-md) | ⭐ 140,072 | Brand design systems as DESIGN.md | Curated DESIGN.md analyses of popular brand design systems; drop one into your project |
-| 27 | [Taste Skill](taste-skill) | ⭐ 128,932 | Art direction & taste | Gives coding agents taste: art direction, reference images, browser check; tasteskill.dev |
-| 28 | [Diagram Design](diagram-design) | ⭐ 81,864 | Diagram as HTML+SVG | 54 diagram types, brand-matching, imports draw.io/Mermaid/Excalidraw/PlantUML |
-| 29 | [Hallmark](hallmark) | ⭐ 69,940 | Design skill anti-AI-looking | 50 themes, Floor/Reflex/Finish checks, real photographs, browser linting |
-| 30 | [Emil Kowalski Skills](emilkowalski-skills) | ⭐ 65,124 | Design & animation skills | Skills for designers and engineers from a Vercel/Linear alumnus: animations, UI decisions |
-| 31 | [Astryx](astryx) | ⭐ 36,162 | Open-source design system | 150+ accessible React 19 components, StyleX styling, theme-neutral, built for people and AI agents |
-| 32 | [Unslop](unslop) | ⭐ 29,742 | AI UI cleanup | Removes purple gradients, glows, emoji labels, shouty code, uneven spacing |
-| 33 | [Draw.io Skill](drawio-skill) | ⭐ 11,268 | Executable architecture diagrams | Generates editable .drawio from code/K8s/Terraform; incremental layout preservation, failure simulation |
-| 34 | [Logo Design Skill](logo-design-skill) | ⭐ 9,245 | Brand identity & geometric SVG design | Discovery workflows, geometric construction, optical corrections, lockups, 1,400+ reference logos |
-| 35 | [Hairline](hairline) | ⭐ 4,877 | Interactive isometric figures | 33 figures for React/DOM, pointer-responsive, zero dependencies, ESM only |
-| 36 | [Claude Skill](claude-skill) | ⭐ 3,163 | Award-level landing page builder | 16 MotionSites designs, 76 hero videos, 55+ technique recipes, works with Claude Code and Claude.ai |
+| 33 | [UI/UX Pro Max](ui-ux-pro-max-skill) | ⭐ 163,236 | UI/UX design system | 80 UI styles, 194 color palettes, 74 font pairings, 141 UX guidelines, 25 chart types |
+| 34 | [Awesome Design MD](awesome-design-md) | ⭐ 140,072 | Brand design systems as DESIGN.md | Curated DESIGN.md analyses of popular brand design systems; drop one into your project |
+| 35 | [Taste Skill](taste-skill) | ⭐ 128,932 | Art direction & taste | Gives coding agents taste: art direction, reference images, browser check; tasteskill.dev |
+| 36 | [Diagram Design](diagram-design) | ⭐ 81,864 | Diagram as HTML+SVG | 54 diagram types, brand-matching, imports draw.io/Mermaid/Excalidraw/PlantUML |
+| 37 | [Hallmark](hallmark) | ⭐ 69,940 | Design skill anti-AI-looking | 50 themes, Floor/Reflex/Finish checks, real photographs, browser linting |
+| 38 | [Emil Kowalski Skills](emilkowalski-skills) | ⭐ 65,124 | Design & animation skills | Skills for designers and engineers from a Vercel/Linear alumnus: animations, UI decisions |
+| 39 | [Astryx](astryx) | ⭐ 36,162 | Open-source design system | 150+ accessible React 19 components, StyleX styling, theme-neutral, built for people and AI agents |
+| 40 | [Unslop](unslop) | ⭐ 29,742 | AI UI cleanup | Removes purple gradients, glows, emoji labels, shouty code, uneven spacing |
+| 41 | [Draw.io Skill](drawio-skill) | ⭐ 11,268 | Executable architecture diagrams | Generates editable .drawio from code/K8s/Terraform; incremental layout preservation, failure simulation |
+| 42 | [Logo Design Skill](logo-design-skill) | ⭐ 9,245 | Brand identity & geometric SVG design | Discovery workflows, geometric construction, optical corrections, lockups, 1,400+ reference logos |
+| 43 | [Hairline](hairline) | ⭐ 4,877 | Interactive isometric figures | 33 figures for React/DOM, pointer-responsive, zero dependencies, ESM only |
+| 44 | [Claude Skill](claude-skill) | ⭐ 3,163 | Award-level landing page builder | 16 MotionSites designs, 76 hero videos, 55+ technique recipes, works with Claude Code and Claude.ai |
 
 ### ✨ Animation & 3D Graphics
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 37 | [Three.js](three.js) | ⭐ 121,061 | JavaScript 3D library | The de-facto standard for WebGL 3D on the web: scenes, materials, shaders, loaders, post-processing |
-| 38 | [Motion](motion) | ⭐ 36,374 | Animation library for React/JS | Modern animation library (formerly Framer Motion): springs, gestures, scroll, layout animations |
-| 39 | [React Three Fiber](react-three-fiber) | ⭐ 34,339 | React renderer for Three.js | Build three.js scenes declaratively with React components, hooks and the pmndrs ecosystem |
-| 40 | [GSAP](gsap) | ⭐ 32,216 | High-performance JS animation | GreenSock Animation Platform: timelines, scroll triggers, SVG morphing — for anything JavaScript can touch |
+| 45 | [Three.js](three.js) | ⭐ 121,061 | JavaScript 3D library | The de-facto standard for WebGL 3D on the web: scenes, materials, shaders, loaders, post-processing |
+| 46 | [Motion](motion) | ⭐ 36,374 | Animation library for React/JS | Modern animation library (formerly Framer Motion): springs, gestures, scroll, layout animations |
+| 47 | [React Three Fiber](react-three-fiber) | ⭐ 34,339 | React renderer for Three.js | Build three.js scenes declaratively with React components, hooks and the pmndrs ecosystem |
+| 48 | [GSAP](gsap) | ⭐ 32,216 | High-performance JS animation | GreenSock Animation Platform: timelines, scroll triggers, SVG morphing — for anything JavaScript can touch |
 
 ### 🎬 Video & Media Production
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 41 | [HyperFrames](hyperframes) | ⭐ 101,631 | AI video editor | Write HTML, render MP4; built for agents; Studio app, CLI, MCP connector; Apache 2.0 |
-| 42 | [Manim](manim) | ⭐ 97,692 | Math animation engine | 3Blue1Brown's engine for precise programmatic animations — explanatory math videos |
-| 43 | [OpenMontage](OpenMontage) | ⭐ 87,359 | Agentic video production | First open-source agentic video studio; research→script→assets→edit→render; AGPLv3 |
-| 44 | [Remotion](remotion) | ⭐ 79,291 | Videos in React | Make videos programmatically with React: components, props, real MP4/WebM rendering |
-| 45 | [FFmpeg](ffmpeg) | ⭐ 69,390 | Multimedia processing | The industry-standard toolkit: codec libraries (libavcodec/libavformat...), ffmpeg CLI, ffplay, ffprobe; LGPL/GPL |
-| 46 | [Lemo-Opuscar](lemo-opuscar) | ⭐ 29,287 | Code-made film styles | 99 film styles in 15 categories; agent makes the film entirely in code, no video model; EN/中文 |
-| 47 | [Chatterbox](chatterbox) | ⭐ 28,728 | Open-source TTS models | Multilingual V3 (23+ languages), Turbo (low-latency), Nano (on-device CPU); MIT |
-| 48 | [WhisperX](whisperX) | ⭐ 26,767 | Speech recognition | Automatic speech recognition with word-level timestamps and speaker diarization |
-| 49 | [Motion Canvas](motion-canvas) | ⭐ 20,946 | Code-driven animation editor | TypeScript library + editor that uses generators to program animation for explainer videos |
-| 50 | [Kokoro](kokoro) | ⭐ 10,786 | Lightweight TTS | Inference library for Kokoro-82M: 82M-param open-weight TTS, near-large quality, Apache licensed |
-| 51 | [Remotion Agent Skills](remotion-skills) | ⭐ 9,268 | Official Remotion skills | Best-practice agent skills for working in Remotion projects; `npx remotion skills add` |
+| 49 | [HyperFrames](hyperframes) | ⭐ 101,631 | AI video editor | Write HTML, render MP4; built for agents; Studio app, CLI, MCP connector; Apache 2.0 |
+| 50 | [Manim](manim) | ⭐ 97,692 | Math animation engine | 3Blue1Brown's engine for precise programmatic animations — explanatory math videos |
+| 51 | [OpenMontage](OpenMontage) | ⭐ 87,359 | Agentic video production | First open-source agentic video studio; research→script→assets→edit→render; AGPLv3 |
+| 52 | [Remotion](remotion) | ⭐ 79,291 | Videos in React | Make videos programmatically with React: components, props, real MP4/WebM rendering |
+| 53 | [FFmpeg](ffmpeg) | ⭐ 69,390 | Multimedia processing | The industry-standard toolkit: codec libraries (libavcodec/libavformat...), ffmpeg CLI, ffplay, ffprobe; LGPL/GPL |
+| 54 | [Lemo-Opuscar](lemo-opuscar) | ⭐ 29,287 | Code-made film styles | 99 film styles in 15 categories; agent makes the film entirely in code, no video model; EN/中文 |
+| 55 | [Chatterbox](chatterbox) | ⭐ 28,728 | Open-source TTS models | Multilingual V3 (23+ languages), Turbo (low-latency), Nano (on-device CPU); MIT |
+| 56 | [WhisperX](whisperX) | ⭐ 26,767 | Speech recognition | Automatic speech recognition with word-level timestamps and speaker diarization |
+| 57 | [Motion Canvas](motion-canvas) | ⭐ 20,946 | Code-driven animation editor | TypeScript library + editor that uses generators to program animation for explainer videos |
+| 58 | [Kokoro](kokoro) | ⭐ 10,786 | Lightweight TTS | Inference library for Kokoro-82M: 82M-param open-weight TTS, near-large quality, Apache licensed |
+| 59 | [Remotion Agent Skills](remotion-skills) | ⭐ 9,268 | Official Remotion skills | Best-practice agent skills for working in Remotion projects; `npx remotion skills add` |
 
 ### 🔬 Science & Academic Research
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 52 | [Academic Research Skills](academic-research-skills) | ⭐ 60,676 | Full-lifecycle scientific publication suite | End-to-end research pipeline: literature review, experiment tracking, manuscript writing, peer review simulation |
-| 53 | [Scientific Agent Skills](scientific-agent-skills) | ⭐ 60,465 | Computational science & laboratory workflows | 177 validated scientific skills; connects to 100+ databases across biology, chemistry, medicine, and materials |
-| 54 | [Auto-Research-In-Sleep (ARIS)](Auto-claude-code-research-in-sleep) | ⭐ 20,815 | Autonomous overnight ML experimentation | Dual-agent review loops, experiment automation, hypothesis validation; zero external framework dependency |
+| 60 | [Academic Research Skills](academic-research-skills) | ⭐ 60,676 | Full-lifecycle scientific publication suite | End-to-end research pipeline: literature review, experiment tracking, manuscript writing, peer review simulation |
+| 61 | [Scientific Agent Skills](scientific-agent-skills) | ⭐ 60,465 | Computational science & laboratory workflows | 177 validated scientific skills; connects to 100+ databases across biology, chemistry, medicine, and materials |
+| 62 | [Auto-Research-In-Sleep (ARIS)](Auto-claude-code-research-in-sleep) | ⭐ 20,815 | Autonomous overnight ML experimentation | Dual-agent review loops, experiment automation, hypothesis validation; zero external framework dependency |
 
 ### 🧠 Knowledge, Memory & Notes
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 55 | [Graphify](graphify) | ⭐ 160,619 | Codebase & document knowledge graphs | Deterministic AST parsing into queryable graph; explains every edge, zero vector database required |
-| 56 | [Archify](archify) | ⭐ 109,531 | Interactive diagrams & answers | Turn any idea, plan or codebase into an interactive diagram or one-page answer; 10 diagram types |
-| 57 | [Understand Anything](Understand-Anything) | ⭐ 96,318 | Knowledge graph | Turns codebase/docs into interactive graph; works Claude Code/Codex/Copilot/Gemini/OpenCode |
-| 58 | [Last30days Skill](last30days-skill) | ⭐ 84,078 | Agentic social search | Researches any topic across Reddit, X, YouTube and more — the last 30 days of the internet |
-| 59 | [Obsidian Skills](obsidian-skills) | ⭐ 58,525 | Obsidian vault skills | 14+ skills: obsidian-cli, defuddle, json-canvas, knap, and more |
-| 60 | [TencentDB Agent Memory](TencentDB-Agent-Memory) | ⭐ 31,496 | Enterprise & team-level agent memory | 4 reusable memory assets: Chat Memory, Skill, LLM-Wiki, Code-Graph; multi-agent sharing |
-| 61 | [Cangjie Skill](cangjie-skill) | ⭐ 13,747 | Long-form content skill distillation | Distills books, long videos, podcasts into callable, executable Agent Skills |
+| 63 | [Graphify](graphify) | ⭐ 160,619 | Codebase & document knowledge graphs | Deterministic AST parsing into queryable graph; explains every edge, zero vector database required |
+| 64 | [Archify](archify) | ⭐ 109,531 | Interactive diagrams & answers | Turn any idea, plan or codebase into an interactive diagram or one-page answer; 10 diagram types |
+| 65 | [Understand Anything](Understand-Anything) | ⭐ 96,318 | Knowledge graph | Turns codebase/docs into interactive graph; works Claude Code/Codex/Copilot/Gemini/OpenCode |
+| 66 | [Last30days Skill](last30days-skill) | ⭐ 84,078 | Agentic social search | Researches any topic across Reddit, X, YouTube and more — the last 30 days of the internet |
+| 67 | [Obsidian Skills](obsidian-skills) | ⭐ 58,525 | Obsidian vault skills | 14+ skills: obsidian-cli, defuddle, json-canvas, knap, and more |
+| 68 | [TencentDB Agent Memory](TencentDB-Agent-Memory) | ⭐ 31,496 | Enterprise & team-level agent memory | 4 reusable memory assets: Chat Memory, Skill, LLM-Wiki, Code-Graph; multi-agent sharing |
+| 69 | [Cangjie Skill](cangjie-skill) | ⭐ 13,747 | Long-form content skill distillation | Distills books, long videos, podcasts into callable, executable Agent Skills |
 
 ### ✍️ Writing, Product & Marketing
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 62 | [Humanizer](humanizer) | ⭐ 80,270 | Anti-AI prose editing | Removes signs of AI-generated writing from text; make AI writing sound like you |
-| 63 | [I Have ADHD](i-have-adhd) | ⭐ 66,330 | ADHD-friendly agent output | Stops your coding agent from burying the answer; clear, direct, structured responses |
-| 64 | [Marketing Skills](marketingskills) | ⭐ 66,109 | Marketing for agents | CRO, copywriting, SEO, analytics, and growth engineering for technical marketers and founders |
-| 65 | [Product Manager Skills](Product-Manager-Skills) | ⭐ 8,362 | Product management frameworks & artifacts | Standardized PRD generation, stakeholder mapping, opportunity scoring, prioritization frameworks |
+| 70 | [Humanizer](humanizer) | ⭐ 80,270 | Anti-AI prose editing | Removes signs of AI-generated writing from text; make AI writing sound like you |
+| 71 | [I Have ADHD](i-have-adhd) | ⭐ 66,330 | ADHD-friendly agent output | Stops your coding agent from burying the answer; clear, direct, structured responses |
+| 72 | [Marketing Skills](marketingskills) | ⭐ 66,109 | Marketing for agents | CRO, copywriting, SEO, analytics, and growth engineering for technical marketers and founders |
+| 73 | [Product Manager Skills](Product-Manager-Skills) | ⭐ 8,362 | Product management frameworks & artifacts | Standardized PRD generation, stakeholder mapping, opportunity scoring, prioritization frameworks |
 
 ### 🔒 Security & Browser Automation
 
 | # | Repository | Stars | Primary Focus | Key Features |
 |---|------------|-------|---------------|------------|
-| 66 | [Sherlock](sherlock) | ⭐ 122,781 | Username OSINT lookup | Hunt down social media accounts by username across 300+ social networks |
-| 67 | [Security Audit Skill](security-audit-skill) | ⭐ 86,798 | Security auditing | 6-phase audit: recon, hunting, validation, structured output, independent verification, reporting |
-| 68 | [Chrome DevTools MCP](chrome-devtools-mcp) | ⭐ 63,554 | Browser control | Control/inspect live Chrome; performance insights, network analysis, screenshots, console source-mapped stack traces |
-| 69 | [ARTEX](ARTEX) | ⭐ 40,066 | Autonomous penetration testing | Self-hosted multi-agent offensive security: planner explores, workers run real tools, evidence-backed findings |
-| 70 | [Anthropic Cybersecurity Skills](Anthropic-Cybersecurity-Skills) | ⭐ 37,520 | Standardized cybersecurity operations | 817 skills across 29 domains; mapped to MITRE ATT&CK, NIST CSF 2.0, D3FEND, NIST AI RMF |
-| 71 | [H4cker](h4cker) | ⭐ 30,613 | Ethical hacking resource library | Thousands of resources for ethical hacking, bug bounties, and digital forensics (Omar Santos) |
-| 72 | [Ego Lite](ego-lite) | ⭐ 27,711 | High-speed agent browser automation | Headless agent browser; shares logged-in browser session state with zero configuration, non-intrusive |
-| 73 | [90-Day Cybersecurity Study Plan](90DaysOfCyberSecurity) | ⭐ 22,120 | Structured cybersecurity study roadmap | Comprehensive 90-day learning plan covering Network+, Security+, Linux, Python, Traffic Analysis, Git, ELK, Cloud, and Hacking |
+| 74 | [Sherlock](sherlock) | ⭐ 122,781 | Username OSINT lookup | Hunt down social media accounts by username across 300+ social networks |
+| 75 | [Security Audit Skill](security-audit-skill) | ⭐ 86,798 | Security auditing | 6-phase audit: recon, hunting, validation, structured output, independent verification, reporting |
+| 76 | [Chrome DevTools MCP](chrome-devtools-mcp) | ⭐ 63,554 | Browser control | Control/inspect live Chrome; performance insights, network analysis, screenshots, console source-mapped stack traces |
+| 77 | [ARTEX](ARTEX) | ⭐ 40,066 | Autonomous penetration testing | Self-hosted multi-agent offensive security: planner explores, workers run real tools, evidence-backed findings |
+| 78 | [Claude BugHunter](Claude-BugHunter) | ⭐ 38,178 | Bug hunting & red-team skill bundle | 85 skills, 16 slash commands, 681 disclosed-repo payloads for automated bug hunting and external red-team work |
+| 79 | [Anthropic Cybersecurity Skills](Anthropic-Cybersecurity-Skills) | ⭐ 37,520 | Standardized cybersecurity operations | 817 skills across 29 domains; mapped to MITRE ATT&CK, NIST CSF 2.0, D3FEND, NIST AI RMF |
+| 80 | [H4cker](h4cker) | ⭐ 30,613 | Ethical hacking resource library | Thousands of resources for ethical hacking, bug bounties, and digital forensics (Omar Santos) |
+| 81 | [Promptfoo](promptfoo) | ⭐ 28,344 | AI Red teaming & evaluation | Pentesting, vulnerability scanning, and performance testing for prompts, agents, and RAG pipelines |
+| 82 | [Ego Lite](ego-lite) | ⭐ 27,711 | High-speed agent browser automation | Headless agent browser; shares logged-in browser session state with zero configuration, non-intrusive |
+| 83 | [90-Day Cybersecurity Study Plan](90DaysOfCyberSecurity) | ⭐ 22,120 | Structured cybersecurity study roadmap | Comprehensive 90-day learning plan covering Network+, Security+, Linux, Python, Traffic Analysis, Git, ELK, Cloud, and Hacking |
+| 84 | [Atomic Red Team](atomic-red-team) | ⭐ 13,002 | Detection testing & ATT&CK simulation | Small and highly portable detection tests based on MITRE's ATT&CK framework |
+| 85 | [Decepticon](Decepticon) | ⭐ 12,144 | Autonomous Hacking Agent | Autonomous hacking agent purpose-built for red team operations |
+| 86 | [Red Teaming Toolkit](Red-Teaming-Toolkit) | ⭐ 10,952 | Red team offensive tools | Cutting-edge open-source security tools for red teamers and threat hunters |
+| 87 | [Nishang](nishang) | ⭐ 10,263 | Offensive PowerShell | PowerShell framework and collection of scripts/payloads for offensive security and penetration testing |
+| 88 | [Awesome Red Teaming](Awesome-Red-Teaming) | ⭐ 8,178 | Red teaming resources | Curated list of red teaming research, tools, methodologies, and training resources |
 
 ---
 
 ## Detailed Descriptions
 
-### 🤖 Agent OS & Development Methodology
+### 🤖 Agent OS, Frameworks & Methodology
 
 ### 1. Matt Pocock Skills (mattpocock/skills)
 **"Skills for real engineers" - small, composable, adaptable skills.**
@@ -196,7 +211,14 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Works with Claude.ai and Claude Code; skills load automatically when relevant
 - Official docs: support.claude.com ("What are skills?", "Using skills in Claude", "How to create custom skills")
 
-### 7. CC Switch (farion1231/cc-switch)
+### 7. Dify (langgenius/dify)
+**Build Agentic workflows and RAG pipelines in one collaborative workspace.**
+
+- **Agentic focus:** enables building sophisticated workflows where agents can leverage tools, knowledge, and multi-model support
+- **RAG pipelines:** integrated tooling for building and managing retrieval-augmented generation pipelines
+- **Deployment flexibility:** ready for cloud or VPC deployment in production environments
+
+### 8. CC Switch (farion1231/cc-switch)
 **Cross-platform desktop assistant and unified configuration manager for AI coding agents.**
 
 - **One-click provider switching:** switch between Anthropic, OpenAI, DeepSeek, and custom API endpoints without manually touching configuration files
@@ -206,7 +228,14 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Cross-platform:** native builds for macOS (Apple Silicon / Intel), Windows, and Linux
 - **Official site:** ccswitch.io
 
-### 8. Awesome LLM Apps (Shubhamsaboo/awesome-llm-apps)
+### 9. LangChain (langchain-ai/langchain)
+**The agent engineering platform.**
+
+- **Core orchestration:** provides the fundamental abstractions for chaining LLM calls, managing conversation memory, and building agent logic
+- **Tool integration:** facilitates connecting agents to external data sources, APIs, and computational tools
+- **Ecosystem:** powers a vast majority of agent-based applications by offering standardized components
+
+### 10. Awesome LLM Apps (Shubhamsaboo/awesome-llm-apps)
 **100+ open-source AI agents, agent skills, and RAG apps. Hand-built, tested end-to-end, Apache-2.0.**
 
 - **Clone it, ship it, sell it** — 100% free and open-source
@@ -216,13 +245,13 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Step-by-step tutorials** on Unwind AI
 - **License:** Apache 2.0
 
-### 9. Addyosmani Agent Skills (addyosmani/agent-skills)
+### 11. Addyosmani Agent Skills (addyosmani/agent-skills)
 **Curated set of agent skills and utilities for coding agents.**
 
 - Collection of practical skills and utilities maintained by Addy Osmani
 - Designed to extend coding agents with reusable, focused capabilities
 
-### 10. DeerFlow (bytedance/deer-flow)
+### 12. DeerFlow (bytedance/deer-flow)
 **An open-source, long-horizon SuperAgent harness by ByteDance that researches, codes, and creates.**
 
 - **Complete rewrite (2.0):** modular multi-agent harness architected for deep exploration and complex long-horizon problem solving
@@ -233,7 +262,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Bilingual & global:** documentation in English, 简体中文, 日本語, Français, Русский, Português, and 한국어
 - **License:** MIT
 
-### 11. Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills)
+### 13. Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills)
 **A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows.**
 
 - **1,000+ integrations via MCP Gateway:** Composio provides a single MCP endpoint for secure access to tools with authentication, team-based access controls, audit logs, and production reliability
@@ -242,7 +271,21 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Quickstart:** Install the plugin, then ask Claude to connect to apps; it handles auth and integration automatically
 - **License:** Apache 2.0
 
-### 12. Awesome Claude Code (hesreallyhim/awesome-claude-code)
+### 14. AutoGen (microsoft/autogen)
+**A programming framework for agentic AI.**
+
+- **Multi-agent collaboration:** enables the creation of conversational agents that can talk to each other to solve complex tasks
+- **Human-in-the-loop:** supports integrated human participation in the agent orchestration process
+- **Extensible:** flexible design allowing agents to utilize diverse LLM backends and custom tool definitions
+
+### 15. CrewAI (crewAIInc/crewAI)
+**Framework for orchestrating role-playing, autonomous AI agents.**
+
+- **Collaborative intelligence:** empowers groups of agents to work together by assigning them specific roles and tasks
+- **Orchestration:** provides structured processes for agent coordination, ensuring seamless task handoff and interaction
+- **Agentic workflows:** optimized for building complex, team-based agent workflows that mimic organizational structures
+
+### 16. Awesome Claude Code (hesreallyhim/awesome-claude-code)
 **A curated showcase of premier resources, skills, agents, and tooling specifically built for Claude Code.**
 
 - **Curated collection:** hand-picked selection focusing on code quality, security, and real developer workflows
@@ -250,7 +293,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Ecosystem tracker:** features the "Claude Code Ticker", showcasing community innovations and standout plugins
 - **Tested quality:** filters out low-effort generation in favor of battle-tested tooling
 
-### 13. 500 AI Agent Projects (ashishpatel26/500-AI-Agents-Projects)
+### 17. 500 AI Agent Projects (ashishpatel26/500-AI-Agents-Projects)
 **A curated collection of 500+ AI agent use cases across various industries, with source code.**
 
 - **Cross-industry coverage:** healthcare, finance, e-commerce, HR, real estate, education, legal, and more
@@ -258,7 +301,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Includes AI agent news and resource lists alongside the projects
 - **License:** MIT
 
-### 14. AI Website Cloner Template (JCodesMore/ai-website-cloner-template)
+### 18. AI Website Cloner Template (JCodesMore/ai-website-cloner-template)
 **Clone any website into a clean Next.js application with a single agent command.**
 
 - **URL to code:** give your AI coding agent a target URL and watch it reconstruct layout, typography, components, and responsive styling
@@ -266,7 +309,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Modern stack:** generates idiomatic React / Next.js code with Tailwind CSS and modular component structure
 - **Asset extraction:** captures SVG icons, color schemes, font hierarchies, and micro-interactions from target sites
 
-### 15. VoltAgent Claude Code Skills (VoltAgent/claude-code-skills)
+### 19. VoltAgent Claude Code Skills (VoltAgent/claude-code-skills)
 **A curated collection of 1,000+ official Agent Skills from leading development teams and the community.**
 
 - **Hand-picked, not AI-slop generated** — every entry curated from official dev teams and community contributors
@@ -274,7 +317,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - From the VoltAgent team, maintainers of the popular awesome-claude-code-subagents list
 - Works with Claude Code and any harness that reads Agent Skills
 
-### 16. Alireza Rezvani Claude Skills (alirezarezvani/claude-skills)
+### 20. Alireza Rezvani Claude Skills (alirezarezvani/claude-skills)
 **435 production-ready skills for Claude Code and 12 other coding agents, covering engineering, product, marketing, compliance, finance and the C-suite.**
 
 - **120+ agents and custom commands** alongside the 435+ skills
@@ -282,7 +325,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Broad domains:** engineering, product, marketing, compliance, finance, executive workflows
 - Works with Claude Code plus 12 other coding agents
 
-### 17. Planning with Files (OthmanAdi/planning-with-files)
+### 21. Planning with Files (OthmanAdi/planning-with-files)
 **Planning with Files (PWF) — a Markdown-based planning skill for AI coding agents.**
 
 - **Survives context resets:** persists critical implementation plans, intermediate decisions, and architectural state on disk so work resumes seamlessly after context wipes
@@ -291,7 +334,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Universal compatibility:** works out of the box with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent, and Pi
 - **Recognized:** ranked #1 overall repository on Trendshift
 
-### 18. 12-Factor Agents (humanlayer/12-factor-agents)
+### 22. 12-Factor Agents (humanlayer/12-factor-agents)
 **Architectural principles for engineering reliable, production-ready AI agent software.**
 
 - **The Twelve Factors:** adapted from the classic 12-factor app methodology specifically for agentic and LLM-powered software
@@ -300,7 +343,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Engineered by HumanLayer:** based on deep production experience deploying autonomous agents to real customer environments
 - **Open standard:** released under Apache 2.0 / CC-BY-SA 4.0
 
-### 19. Open-AutoGLM (zai-org/Open-AutoGLM)
+### 23. Open-AutoGLM (zai-org/Open-AutoGLM)
 **An open phone agent model and framework unlocking autonomous device actions for everyone.**
 
 - **Mobile GUI grounding:** reads phone screens, identifies UI elements, understands hierarchical layouts, and executes precise touch/swipe/input actions
@@ -308,7 +351,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Open model & weights:** open-source mobile agent architecture by Zhipu AI / ZAI team
 - **Extensible framework:** easily integrates with custom Android environments and agent evaluation harnesses
 
-### 20. Agent Zero (agent0ai/agent-zero)
+### 24. Agent Zero (agent0ai/agent-zero)
 **An open-source general-purpose AI agent with its own complete Linux environment.**
 
 - **Full operating system access:** equips the agent with terminal access, browser automation, document editors, and desktop tools in an isolated sandbox
@@ -316,7 +359,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Local connection:** securely connects to files on your local filesystem while preserving sandbox safety
 - **Multi-tasking:** capable of complex coding, web research, document drafting, and data transformation within a single unified workspace
 
-### 21. MiniMax Skills (MiniMax-AI/skills)
+### 25. MiniMax Skills (MiniMax-AI/skills)
 **Development skills for AI coding agents — structured, production-quality guidance.** (Beta, under active development)
 
 - **`frontend-dev`** — full-stack frontend development: premium UI design, cinematic animations (Framer Motion, GSAP), AI-generated media assets via MiniMax API (image, video, audio, music, TTS)
@@ -325,7 +368,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Bilingual README:** English and 简体中文
 - From MiniMax AI
 
-### 22. Replica Skill (Jakeschincariol/replica-skill)
+### 26. Replica Skill (Jakeschincariol/replica-skill)
 **Eleven free Claude skills that clone, reverse-engineer, and improve any software application.**
 
 - **11 specialized skills:**
@@ -337,9 +380,23 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
   - "The Entrepreneur": analyzes customer complaints and user feedback on the original app to fix UX shortcomings in your clone
 - **Zero friction:** 100% open-source under MIT, no registration, no proprietary API keys required
 
-### ⚡ Token & Model Efficiency
+### ⚡ Token, Model Efficiency & Core Infrastructure
 
-### 23. Caveman (JuliusBrussee/caveman)
+### 27. TensorFlow (tensorflow/tensorflow)
+**An open-source machine learning framework for everyone.**
+
+- **End-to-end platform:** provides a comprehensive ecosystem of tools, libraries, and community resources
+- **Scalability:** designed for production-grade ML, spanning mobile devices to distributed GPU/TPU clusters
+- **Ecosystem:** widely used for research and production, supporting high-level abstractions like Keras and low-level computational graphs
+
+### 28. Transformers (huggingface/transformers)
+**🤗 Transformers: the model-definition framework for state-of-the-art machine learning.**
+
+- **Multi-modal support:** provides state-of-the-art architectures for text, vision, audio, and more
+- **Model hub:** connects seamlessly to the Hugging Face Hub for thousands of pre-trained models
+- **Ease of use:** standardized interfaces for training, fine-tuning, and inference across different architectures
+
+### 29. Caveman (JuliusBrussee/caveman)
 **Token reduction and compression engine.** Caveman makes AI agents "say less and read less":
 
 - **42.9% cheaper** whole Claude Code sessions (32 tasks, Sonnet 5.5, 32 of 32 passed)
@@ -350,7 +407,21 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Three subagents: cavecrew-{ultra,lean,mega} plus specialized skills
 - Skills include: caveman-commit, caveman-compress, caveman-optimize, caveman-review, surgical-patch, etc.
 
-### 24. Heretic (p-e-w/heretic)
+### 30. PyTorch (pytorch/pytorch)
+**Tensors and Dynamic neural networks in Python with strong GPU acceleration.**
+
+- **Dynamic computation:** features dynamic computational graphs that are highly flexible and intuitive for researchers
+- **Performance:** native GPU acceleration and optimized backend for deep learning workflows
+- **Research standard:** the preferred platform for AI research and increasingly used for high-performance production applications
+
+### 31. FastAPI (fastapi/fastapi)
+**FastAPI framework: high performance, easy to learn, fast to code, ready for production.**
+
+- **Performance:** exceptionally fast, leveraging asynchronous Python features
+- **Developer experience:** auto-generated documentation (Swagger/OpenAPI), type-hint-driven development, and minimal boilerplate
+- **AI integration:** the standard choice for deploying Python-based AI services, agents, and web backends
+
+### 32. Heretic (p-e-w/heretic)
 **Training-free language model modification.** Heretic lets you modify any LLM that you can run on your hardware — remove censorship, suppress slop, reduce sycophancy, alter emotional alignment, shorten response length, and more — all in an afternoon on your gaming PC.
 
 - **No training required** — uses mathematical techniques to steer behavior based on contrasting example prompts and matching scorers
@@ -373,7 +444,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### 🎨 Design & UI/UX
 
-### 25. UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill)
+### 33. UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill)
 **Complete AI-powered design system.**
 
 - **80 UI styles** searchable and applicable to any project
@@ -388,7 +459,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Projects folder with real-world examples (healthcare dashboard, SaaS landing, portfolio)
 - Skills organized: ui-styling, design, brand, slides, banner-design
 
-### 26. Awesome Design MD (VoltAgent/awesome-design-md)
+### 34. Awesome Design MD (VoltAgent/awesome-design-md)
 **A curated collection of DESIGN.md files analyzing popular brand design systems.**
 
 - **DESIGN.md per brand:** analysis of the design language behind well-known products, distilled from developer-focused design sites
@@ -396,7 +467,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Curated by the VoltAgent team
 - The fastest way to give an AI coding agent a real design vocabulary instead of generic AI aesthetics
 
-### 27. Taste Skill (Leonxlnx/taste-skill)
+### 35. Taste Skill (Leonxlnx/taste-skill)
 **Agent skills that give coding agents taste: art direction, reference images and a browser check.**
 
 - **Art direction built in** — the agent commits to a visual direction instead of averaging toward generic AI output
@@ -404,7 +475,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Browser check** closes the loop: render, screenshot, compare, refine
 - Website: tasteskill.dev; from the TasteCode project (tastecode.dev)
 
-### 28. Diagram Design (cathrynlavery/diagram-design)
+### 36. Diagram Design (cathrynlavery/diagram-design)
 **Draw diagrams as self-contained HTML+SVG files.**
 
 - **54 diagram types** including: architecture, quadrant, sequence, class, state machine, Gantt, timeline, flowchart, etc.
@@ -416,7 +487,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Works with any host that reads Agent Skills (Cursor, Claude, etc.)
 - Quickstart: "Make me an architecture diagram of my app: frontend, backend, database, Redis cache."
 
-### 29. Hallmark (Nutlope/hallmark)
+### 37. Hallmark (Nutlope/hallmark)
 **Design skill that refuses to look AI-generated.** Hallmark ensures professional, human-like design output:
 
 - **50 themes** categorized by material (paper, type, colour, surfaces, components, texture)
@@ -430,7 +501,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Redesign and audit** commands: `/hallmark redesign <path>` and `/hallmark audit <path>`
 - Real browser-based linting against AI-tells (eyebrow above headings, tracked-capital labels, etc.)
 
-### 30. Emil Kowalski Skills (emilkowalski/skills)
+### 38. Emil Kowalski Skills (emilkowalski/skills)
 **Skills for designers and engineers to help them build better user interfaces.**
 
 - Based on the author's years of experience working at companies like **Vercel** and **Linear**
@@ -438,7 +509,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Domain-expertise encoded as skills: "AI doesn't replace such expertise, it amplifies what you can get out of it"
 - From Emil Kowalski (@emilkowalski), creator of aiforui.dev and Sonner
 
-### 31. Astryx (meta/astryx)
+### 39. Astryx (meta/astryx)
 **An open source design system that's fully customizable and built for how we build now: by people and the agents working alongside them.**
 
 - **150+ accessible components** built on React 19+ and StyleX
@@ -452,7 +523,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Discord:** https://discord.com/invite/XnsUcFykEP
 - **License:** MIT
 
-### 32. Unslop (heydamir/unslop)
+### 40. Unslop (heydamir/unslop)
 **Turns "vibecoded, AI-looking UI" into designed interfaces.**
 
 - **Finds AI slop first:** purple gradients, glows, emoji labels, shouty copy, uneven spacing
@@ -463,7 +534,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Created by Damir Sokolovsky (@heydamir) who started the "Unslopping series" on X
 - Skills: unslop (the main skill that transforms UI)
 
-### 33. Draw.io Skill (Agents365-ai/drawio-skill)
+### 41. Draw.io Skill (Agents365-ai/drawio-skill)
 **Turn natural language, code, and cloud infrastructure into maintainable, editable Draw.io architecture diagrams.**
 
 - **Source to diagram:** parses Terraform, Kubernetes manifests, SQL schemas, OpenAPI, AsyncAPI, Protobuf, and GraphQL into structured architecture models
@@ -473,7 +544,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Export formats:** exports to interactive HTML walkthroughs, SVG, PNG, PPTX, and Mermaid
 - **Agent compatibility:** fully compliant with the Agent Skills standard for Claude Code, Cursor, Copilot, and OpenCode
 
-### 34. Logo Design Skill (kaankiziltug/logo-design-skill)
+### 42. Logo Design Skill (kaankiziltug/logo-design-skill)
 **A comprehensive identity and logo design skill for Claude and AI coding agents.**
 
 - **End-to-end design process:** guides agents through discovery briefs, word mapping, mark taxonomy selection, and visual concepting
@@ -482,7 +553,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Massive reference library:** includes an internal reference library of 1,400+ world-class logos to prevent generic AI clichés
 - **Compatible with:** Claude Code, Gemini CLI, Codex, Cursor, and OpenCode
 
-### 35. Hairline (lucasmarkes/hairline)
+### 43. Hairline (lucasmarkes/hairline)
 **Thirty-three isometric line figures that answer the pointer. For React and for anything with a DOM.**
 
 - **33 interactive figures** including: Terrain, Riffle, Exploded, Phosphor, Slow, Turntable, Keyboard, Elevator, Phone, Laptop, Terminal, Cabinet, Branches, Vault, Lockers, Padlock, Patch, Dish, Router, and more
@@ -495,7 +566,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Live demo:** https://hairline.lucasmarkes.com
 - **License:** MIT
 
-### 36. Claude Skill (Motionsites-AI/claude-skill)
+### 44. Claude Skill (Motionsites-AI/claude-skill)
 **Make Claude build award-level, cinematic landing pages instead of average AI layouts.**
 
 - **16 MotionSites designs** people are copying most right now (portfolio, runway lookbook, 3D bookshop, SaaS hero, VHS-shelf portfolio)
@@ -512,7 +583,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### ✨ Animation & 3D Graphics
 
-### 37. Three.js (mrdoob/three.js)
+### 45. Three.js (mrdoob/three.js)
 **The JavaScript 3D library — the de-facto standard for 3D on the web.**
 
 - **Full 3D pipeline in the browser:** scenes, cameras, meshes, materials, lights, shadows
@@ -521,7 +592,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Massive ecosystem:** 6000+ files of examples, editor, physics engines (cannon-es, rapier), and add-ons
 - The foundation under most browser 3D experiences, product configurators, data visualizations and AI-built 3D scenes
 
-### 38. Motion (motiondivision/motion)
+### 46. Motion (motiondivision/motion)
 **A modern animation library for React and JavaScript (formerly Framer Motion).**
 
 - **Springs and physics-based animation** as the default — motion that feels natural, not eased-tween robotic
@@ -532,7 +603,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Works in vanilla JS (`motion` package) and React (`motion/react`)
 - Created by Matt Perry; the successor to Framer Motion
 
-### 39. React Three Fiber (pmndrs/react-three-fiber)
+### 47. React Three Fiber (pmndrs/react-three-fiber)
 **A React renderer for Three.js — build 3D scenes declaratively with components and hooks.**
 
 - **Write three.js as JSX:** `<mesh>`, `<meshStandardMaterial>`, `<pointLight>` — reconciled into a live three.js scene graph
@@ -541,7 +612,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **No performance tax:** renders into an existing canvas; nothing is re-created per frame
 - The standard way React apps do 3D — product configurators, 3D landing pages, data-viz, games
 
-### 40. GSAP (greensock/GSAP)
+### 48. GSAP (greensock/GSAP)
 **GreenSock Animation Platform: high-performance JavaScript animation for anything JavaScript can touch.**
 
 - **Animate anything:** CSS properties, SVG attributes, canvas, generic objects, CSS variables — DOM or not
@@ -553,7 +624,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### 🎬 Video & Media Production
 
-### 41. HyperFrames (heygen-com/hyperframes)
+### 49. HyperFrames (heygen-com/hyperframes)
 **The open-source AI video editor: create, edit, remake. Write HTML. Render video. Built for agents.**
 
 - HeyGen's AI video editor for people and agents: describe a video, bring your own footage, or remake a video you love, then edit down to the frame
@@ -570,7 +641,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Requires **Node >= 22.19**
 - **License:** Apache 2.0
 
-### 42. Manim (3b1b/manim)
+### 50. Manim (3b1b/manim)
 **An engine for precise programmatic animations, designed for creating explanatory math videos.**
 
 - The engine behind **3Blue1Brown** videos — built by Grant Sanderson for animating those videos
@@ -580,7 +651,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Render directly to video via `manimgl`
 - **Docs:** docs3b.github.io/Manim, **License:** MIT
 
-### 43. OpenMontage (OpenMontageInc/OpenMontage)
+### 51. OpenMontage (OpenMontageInc/OpenMontage)
 **The first open-source, agentic video production system.**
 
 - **Turns your AI coding assistant into a full video production studio:** describe what you want in plain language — the agent handles research, scripting, asset generation, editing, and final composition
@@ -593,7 +664,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Website:** https://openmontage.video
 - **License:** AGPLv3
 
-### 44. Remotion (remotion-dev/remotion)
+### 52. Remotion (remotion-dev/remotion)
 **Make videos programmatically with React.**
 
 - **Write videos in React:** components, props, state, CSS — every frame is your markup rendered by headless Chromium
@@ -603,7 +674,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Remotion Lambda** renders videos in parallel in the cloud at scale
 - Powers programmatic video at scale: personalized videos, video CMS pipelines, social content automation
 
-### 45. FFmpeg (FFmpeg/FFmpeg)
+### 53. FFmpeg (FFmpeg/FFmpeg)
 **The industry-standard multimedia framework: a collection of libraries and tools to process audio, video, subtitles and related metadata.**
 
 - **Core libraries:**
@@ -619,7 +690,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Documentation:** https://ffmpeg.org, wiki at https://trac.ffmpeg.org, offline docs and coding examples in `doc/`
 - **License:** LGPL with optional GPL components
 
-### 46. Lemo-Opuscar (lemomo-ai/lemo-opuscar)
+### 54. Lemo-Opuscar (lemomo-ai/lemo-opuscar)
 **99 film styles for your coding agent. Pick one, bring your story, and the agent makes the film, entirely in code.**
 
 - **99 ready-to-use film styles in 15 categories:** Edit & Documentary, Painting & Illustration, Sketch & Board, Traditional Crafts, Print & Printmaking, Graphic & Type, Line Diagrams, Cartoons, Games, Film & Tape, Screens & Interfaces, Light & Lines, 3D & Miniature, Instruments & Evidence, Data & Maps
@@ -631,7 +702,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Gallery:** https://lemomo-ai.github.io/lemo-opuscar/ (each style has its demo film and page)
 - By Lemomo (@lemomo_ai); audited and improved with Claude Fable 5.2
 
-### 47. Chatterbox (resemble-ai/chatterbox)
+### 55. Chatterbox (resemble-ai/chatterbox)
 **A family of state-of-the-art, open-source text-to-speech models by Resemble AI.**
 
 - **Chatterbox-Turbo (350M, English):** low-latency voice agents, native paralinguistic tags (`[laugh]`, `[cough]`), one-step distilled decoder
@@ -644,7 +715,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Retired as of August 2026** — archived research, no longer maintained; kept public under MIT
 - **License:** MIT
 
-### 48. WhisperX (m-bain/whisperX)
+### 56. WhisperX (m-bain/whisperX)
 **Automatic speech recognition with word-level timestamps and speaker diarization.**
 
 - **Whisper-based ASR** with 70x real-time speed via faster-whisper batched inference
@@ -654,7 +725,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Simple pipeline: `whisperx audio.wav` → segments, words, speakers as JSON/SRT/VTT
 - Ideal for: subtitles, transcripts, meeting notes, agent pipelines that need to "watch" video content
 
-### 49. Motion Canvas (motion-canvas/motion-canvas)
+### 57. Motion Canvas (motion-canvas/motion-canvas)
 **A TypeScript library that uses generators to program animation, plus a real-time editor for reviewing the result.**
 
 - **Two parts:** the library (animation programming in TypeScript with generators) and the editor (live preview, timeline scrubbing)
@@ -663,7 +734,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Node/Vite-based** tooling; renders to video
 - Great companion to Manim for JS-first creators
 
-### 50. Kokoro (hexgrad/kokoro)
+### 58. Kokoro (hexgrad/kokoro)
 **An inference library for Kokoro-82M — an open-weight TTS model with only 82 million parameters.**
 
 - **Near-large-model quality** while being significantly faster and more cost-efficient
@@ -673,7 +744,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - `pip install kokoro` — runs on GPU or CPU, works in Colab
 - Ideal lightweight TTS for agents that need to speak: voice notes, video voiceovers, accessibility
 
-### 51. Remotion Agent Skills (remotion-dev/skills)
+### 59. Remotion Agent Skills (remotion-dev/skills)
 **Official Remotion-maintained Agent Skills defining best practices for working in Remotion projects.**
 
 - Useful for AI agents like Claude Code, Codex, Cursor, Kimi Code and OpenCode
@@ -685,7 +756,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### 🔬 Science & Academic Research
 
-### 52. Academic Research Skills (Imbad0202/academic-research-skills)
+### 60. Academic Research Skills (Imbad0202/academic-research-skills)
 **Comprehensive academic research suite for Claude Code covering the entire paper lifecycle from ideation to publication.**
 
 - **Five-stage workflow:** research → write → review → revise → finalize
@@ -694,7 +765,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Peer review simulation:** rigorous internal criticism pass that stress-tests hypotheses, identifies methodological weaknesses, and suggests revisions prior to submission
 - **Multilingual:** localized in English, 简体中文, 繁體中文, 日本語, 한국어, Español, and Português
 
-### 53. Scientific Agent Skills (K-Dense-AI/scientific-agent-skills)
+### 61. Scientific Agent Skills (K-Dense-AI/scientific-agent-skills)
 **The #1 Agent Skills library for science, turning any AI agent into an autonomous AI Scientist.**
 
 - **177 validated skills:** ready-to-use procedural guidance covering biology, chemistry, medicine, physics, Earth science, and scientific computing
@@ -703,7 +774,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Published research:** formally published on arXiv (arXiv:2609.00065) detailing rigorous verification and scientific accuracy benchmarks
 - **Broad adoption:** used by 250,000+ researchers and scientists worldwide across academic institutions and R&D labs
 
-### 54. Auto Research in Sleep (wanshuiyin/Auto-claude-code-research-in-sleep)
+### 62. Auto Research in Sleep (wanshuiyin/Auto-claude-code-research-in-sleep)
 **ARIS (Auto-Research-In-Sleep) — lightweight, Markdown-only skills for autonomous machine learning research.**
 
 - **Autonomous overnight loops:** enables agents to iteratively formulate research questions, design experiments, run code, evaluate results, and iterate while you sleep
@@ -713,7 +784,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### 🧠 Knowledge, Memory & Notes
 
-### 55. Graphify (Graphify-Labs/graphify)
+### 63. Graphify (Graphify-Labs/graphify)
 **Turn any codebase, technical documentation, SQL schemas, and PDFs into an instantly queryable knowledge graph.**
 
 - **Local & deterministic:** extracts structural knowledge using deterministic AST parsing rather than opaque embedding vector similarity
@@ -722,7 +793,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Universal agent skill:** drop-in `/graphify` skill for Claude Code, Cursor, Codex, OpenCode, and Gemini CLI
 - **Recognized:** ranked #2 fastest-growing open-source project on the ROSS Index Q3 2026
 
-### 56. Archify (tt-a1i/archify)
+### 64. Archify (tt-a1i/archify)
 **Turn any idea, plan, or codebase into an interactive diagram or one-page answer.**
 
 - **10 diagram types** for architecture, flows, timelines and more
@@ -730,7 +801,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Works from an idea, a written plan, or a real codebase
 - The fast path from "explain this system" to a shareable, interactive visual
 
-### 57. Understand Anything (Egonex-AI/Understand-Anything)
+### 65. Understand Anything (Egonex-AI/Understand-Anything)
 **Turn any codebase, knowledge base, or docs into an interactive knowledge graph.**
 
 - **Interactive exploration** - search, ask questions about the knowledge graph
@@ -743,7 +814,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Skills folder** contains: understand, understand-chat, understand-dashboard, understand-diff, understand-domain, understand-explain, understand-figma, understand-knowledge, understand-onboard
 - **License:** MIT
 
-### 58. Last30days Skill (mvanhorn/last30days-skill)
+### 66. Last30days Skill (mvanhorn/last30days-skill)
 **The #1 agentic social search engine — researches any topic across the last 30 days of the internet.**
 
 - **Searches across Reddit, X, YouTube** and other social/community sources
@@ -751,7 +822,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Perfect for market research, competitive intel, trend spotting, and "what do people think of X"
 - **Multilingual README:** English, Français, Deutsch, Español, Português, 日本語, 简体中文, العربية, فارسی, Türkçe, Tiếng Việt, Русский, Українська, Bahasa Indonesia, 한국어
 
-### 59. Obsidian Skills (obsidianmd/obsidian-skills)
+### 67. Obsidian Skills (obsidianmd/obsidian-skills)
 **Agent skills for Obsidian vault integration.**
 
 - **14+ dedicated skills** including:
@@ -767,7 +838,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Installation methods:** Marketplace, npx skills add, manual copy to `~/.claude/skills/`
 - Works with any agent that supports the Agent Skills specification
 
-### 60. TencentDB Agent Memory (TencentCloud/TencentDB-Agent-Memory)
+### 68. TencentDB Agent Memory (TencentCloud/TencentDB-Agent-Memory)
 **Enterprise team-level memory hub for AI agents by Tencent Cloud.**
 
 - **Four core memory assets:**
@@ -779,7 +850,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Scalable backend:** backed by cloud-grade database architecture with enterprise governance, access controls, and audit trails
 - **Bilingual:** full documentation in English and 简体中文
 
-### 61. Cangjie Skill (kangarooking/cangjie-skill)
+### 69. Cangjie Skill (kangarooking/cangjie-skill)
 **Distill high-value mental models from books, long-form videos, and podcasts into executable Agent Skills.**
 
 - **Content distillation:** transforms unstructured knowledge from comprehensive books, podcast transcripts, and video lectures into actionable agent playbooks
@@ -789,7 +860,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 
 ### ✍️ Writing, Product & Marketing
 
-### 62. Humanizer (blader/humanizer)
+### 70. Humanizer (blader/humanizer)
 **Make AI writing sound like you — an editing skill for English prose.**
 
 - **Removes signs of AI-generated writing:** the tells that make text feel machine-produced (formulaic structure, hedging, em-dash overuse, "not just X but Y" patterns, and more)
@@ -797,7 +868,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - Created by Siqi Chen (@blader)
 - Useful for emails, essays, posts, docs — anywhere AI-drafted prose ships under your name
 
-### 63. I Have ADHD (ayghri/i-have-adhd)
+### 71. I Have ADHD (ayghri/i-have-adhd)
 **A skill to stop your coding agent from burying the answer — ADHD-friendly output. No ADHD diagnosis needed!**
 
 - **Answer first:** the conclusion leads; reasoning follows, not the reverse
@@ -806,7 +877,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Multilingual README:** English, 简体中文, Español, and more
 - A small skill with an outsized effect on how readable every agent response is
 
-### 64. Marketing Skills (coreyhaines31/marketingskills)
+### 72. Marketing Skills (coreyhaines31/marketingskills)
 **Marketing skills for Claude Code and AI agents.**
 
 - **CRO (conversion rate optimization):** landing page and funnel analysis
@@ -815,7 +886,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Analytics & growth engineering:** measurement, experiments, growth loops
 - Built for technical marketers and founders who want AI coding agents to help with marketing work
 
-### 65. Product Manager Skills (deanpeters/Product-Manager-Skills)
+### 73. Product Manager Skills (deanpeters/Product-Manager-Skills)
 **Battle-tested Product Management skills framework for Claude Code, Codex, and AI assistants.**
 
 - **Professional PM artifacts:** teaches agents to produce production-grade PRDs, user stories, acceptance criteria, and stakeholder matrices without repetitive prompting
@@ -824,15 +895,14 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Authored by industry veteran:** created by Dean Peters based on decades of real-world enterprise product leadership
 
 ### 🔒 Security & Browser Automation
-
-### 66. Sherlock (sherlock-project/sherlock)
+### 74. Sherlock (sherlock-project/sherlock)
 **Hunt down social media accounts by username across social networks.**
 
 - **Massive scale:** searches for a given username across over 300+ social networking platforms
 - **Fast & accurate:** performs concurrent queries to identify where a user profile exists
 - **Essential OSINT tool:** a staple utility for digital investigations, verification, and security research
 
-### 67. Security Audit Skill (cloudflare/security-audit-skill)
+### 75. Security Audit Skill (cloudflare/security-audit-skill)
 **Turn your agent into a security auditor.**
 
 - **6-phase structured audit:**
@@ -853,7 +923,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Multiple runs are additive** - uses prior ledgers and findings to target gaps, revalidate changed source, carry forward current-source evidence without treating stale/unresolved work as covered
 - **Files:** SKILL.md, RECONNAISSANCE.md, HUNTING.md, ATTACK-CLASSES.md, coverage-ledger, findings, report schemas
 
-### 68. Chrome DevTools MCP (ChromeDevTools/chrome-devtools-mcp)
+### 76. Chrome DevTools MCP (ChromeDevTools/chrome-devtools-mcp)
 **Control and inspect a live Chrome browser from your coding agent.**
 
 - **Performance insights:** Record traces, extract actionable performance insights via Chrome DevTools
@@ -867,7 +937,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Changelog** and **contributing** guides available
 - **Design principles** documented
 
-### 69. ARTEX (BaaRai/ARTEX)
+### 77. ARTEX (BaaRai/ARTEX)
 **Autonomous penetration testing that keeps its receipts.**
 
 - **Self-hosted multi-agent offensive security:** a planner explores, workers run real tools, and every finding stays bound to the assets and HTTP traffic that prove it
@@ -877,7 +947,13 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Community edition** available; releases on GitHub
 - **Discord** community for support
 
-### 70. Anthropic Cybersecurity Skills (mukul975/Anthropic-Cybersecurity-Skills)
+### 78. Claude BugHunter (elementalsouls/Claude-BugHunter)
+**Claude Code skill bundle for bug hunting and external red-team operations.**
+
+- **85 skills + 16 slash commands** purpose-built for offensive security workflows
+- **681 disclosed-repo payloads** as real-world reference material
+- Covers recon, vulnerability discovery, exploitation guidance, and reporting
+### 79. Anthropic Cybersecurity Skills (mukul975/Anthropic-Cybersecurity-Skills)
 **The largest open-source collection of cybersecurity skills for AI agents — 817 production-grade capabilities.**
 
 - **29 security domains:** covers application security, cloud security, network forensics, threat intelligence, incident response, reverse engineering, and red teaming
@@ -891,14 +967,20 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Universal compatibility:** adheres to the Agent Skills standard, supporting Claude Code, Copilot, Codex, Cursor, and 26+ agent harnesses
 - **License:** Apache 2.0
 
-### 71. H4cker (The-Art-of-Hacking/h4cker)
+### 80. H4cker (The-Art-of-Hacking/h4cker)
 **A curated, comprehensive library of resources related to ethical hacking, bug bounties, and digital forensics.**
 
 - **Maintained by experts:** curated by Omar Santos (@santosomar)
 - **Extensive coverage:** thousands of structured resources covering offensive security, reconnaissance, vulnerability exploitation, and reporting
 - **Practical references:** serves as a go-to directory for practitioners looking to deepen their penetration testing or defensive security knowledge
 
-### 72. Ego Lite (citrolabs/ego-lite)
+### 78. Promptfoo (promptfoo/promptfoo)
+**Test your prompts, agents, and RAG pipelines like an adversary.**
+
+- **AI red teaming:** automated pentesting and vulnerability scanning for LLM applications
+- **Evaluation:** compare performance across GPT, Claude, Gemini, Llama, and more
+- Designed for both security teams and AI developers shipping to production
+### 82. Ego Lite (citrolabs/ego-lite)
 **The fastest browser built specifically for agentic web automation and session sharing.**
 
 - **Zero-friction session sharing:** effortlessly shares your existing logged-in browser state and cookies with AI agents (Claude Code, Codex, etc.) without requiring manual credentials
@@ -906,7 +988,7 @@ A comprehensive collection of 73 AI agent skill repositories, gathered in one pl
 - **Ultra-fast performance:** optimized for minimal resource footprint and instant response times compared to bulky standard headless browsers
 - **Cross-platform:** pre-built binaries available for macOS (Apple Silicon & Intel) and Windows
 
-### 73. 90-Day Cybersecurity Study Plan (farhanashrafdev/90DaysOfCyberSecurity)
+### 83. 90-Day Cybersecurity Study Plan (farhanashrafdev/90DaysOfCyberSecurity)
 **A 90-day structured cybersecurity study plan covering foundational and advanced skills.**
 
 - **Daily breakdown:** organized into actionable 90-day sprints spanning:
@@ -927,6 +1009,36 @@ Each skill/repository has its own installation method. Most can be installed via
 
 Refer to each repository's README for specific installation instructions.
 
+### 78. Atomic Red Team (redcanaryco/atomic-red-team)
+**Small, highly portable detection tests mapped to MITRE ATT&CK.**
+
+- Lets defenders (Blue Team) validate detection coverage against real adversary techniques
+- Each "atomic test" is a self-contained, runnable emulation of a specific technique
+- Serves both red teams simulating attacks and blue teams hardening detection
+### 78. Decepticon (BitterSecurity/Decepticon)
+**Autonomous hacking agent for red team operations.**
+
+- Automates reconnaissance, vulnerability discovery, and exploitation chains
+- Designed to emulate how a real red teamer operates end-to-end
+- Reduces manual toil in offensive security engagements
+### 78. Red Teaming Toolkit (infosecn1nja/Red-Teaming-Toolkit)
+**Cutting-edge open-source security tools for red teamers and threat hunters.**
+
+- Curated by stage: initial access, post-exploitation, persistence, C2, evasion
+- Covers both offensive tooling and the defensive detection context
+- Regularly maintained reference for building red team operations
+### 78. Nishang (samratashok/nishang)
+**Offensive PowerShell for red team and penetration testing.**
+
+- Scripts and payloads for enumeration, privilege escalation, persistence, exfiltration
+- Usable across all phases of an adversarial engagement
+- A long-standing staple in the Windows offensive security toolkit
+### 78. Awesome Red Teaming (yeyintminthuhtut/Awesome-Red-Teaming)
+**Comprehensive curated list of red teaming resources.**
+
+- Research papers, presentations, tools, and training materials
+- Organized by attack phase and technique category
+- Ideal starting point for building structured red team knowledge
 ---
 
 ## Usage

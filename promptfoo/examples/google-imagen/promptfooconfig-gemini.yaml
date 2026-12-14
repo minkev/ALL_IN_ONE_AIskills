@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Gemini native image generation
+
+prompts:
+  - 'Draw a watercolor of a red panda asleep in a tree.'
+
+providers:
+  - google:gemini-nano-banana-2.1
+  - google:gemini-nano-banana-3
+
+tests:
+  - assert:
+      - type: javascript
+        value: '(context.providerResponse?.images?.length ?? 0) > 0'

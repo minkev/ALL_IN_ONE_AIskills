@@ -1,0 +1,99 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import { load } from 'js-yaml';
+import { afterEach, beforeEach, expect, it } from 'vitest';
+import cliState from '../../../src/cliState';
+import {
+  getConfigDirectoryPath,
+  refreshConfigDirectoryPathFromEnv,
+  setConfigDirectoryPath,
+} from '../../../src/util/config/manage';
+import { writePromptfooConfig } from '../../../src/util/config/writer';
+import { createTempDir, mockProcessEnv, removeTempDir } from '../utils';
+
+let directory: string;
+let restoreEnv: () => void;
+
+beforeEach(() => {
+  directory = createTempDir();
+  restoreEnv = mockProcessEnv();
+});
+afterEach(() => {
+  restoreEnv();
+  refreshConfigDirectoryPathFromEnv();
+  setConfigDirectoryPath(undefined);
+  removeTempDir(directory);
+});
+
+it('resolves global persistence from the startup environment and explicit override', () => {
+  mockProcessEnv({ PROMPTFOO_CONFIG_DIR: undefined });
+  refreshConfigDirectoryPathFromEnv();
+  const defaultPath = path.join(os.homedir(), '.promptfoo');
+  cliState.withConfig({ env: { PROMPTFOO_CONFIG_DIR: 'eval' } }, () => {
+    expect(getConfigDirectoryPath()).toBe(defaultPath);
+  });
+
+  mockProcessEnv({ PROMPTFOO_CONFIG_DIR: 'startup' });
+  expect(getConfigDirectoryPath()).toBe(defaultPath);
+  refreshConfigDirectoryPathFromEnv();
+  mockProcessEnv({ PROMPTFOO_CONFIG_DIR: 'later' });
+  expect(getConfigDirectoryPath()).toBe('startup');
+
+  setConfigDirectoryPath('override');
+  expect(getConfigDirectoryPath()).toBe('override');
+  setConfigDirectoryPath(undefined);
+  expect(getConfigDirectoryPath()).toBe('startup');
+});
+
+it('creates a missing nested directory only on request and reuses it without losing files', () => {
+  const dir = path.join(directory, 'parent', 'state');
+  setConfigDirectoryPath(dir);
+  expect(getConfigDirectoryPath()).toBe(dir);
+  expect(getConfigDirectoryPath(false)).toBe(dir);
+  expect(fs.existsSync(dir)).toBe(false);
+  expect(getConfigDirectoryPath(true)).toBe(dir);
+  expect(fs.existsSync(dir)).toBe(true);
+  const file = path.join(dir, 'saved');
+  fs.writeFileSync(file, 'saved value');
+  expect(getConfigDirectoryPath(true)).toBe(dir);
+  expect(fs.readFileSync(file, 'utf8')).toBe('saved value');
+});
+
+it('writes an ordered, annotated config with serializable fields and returns the executable provider', () => {
+  const file = path.join(directory, 'saved.yaml');
+  const provider = async () => ({ output: 'ok' });
+  const config = {
+    outputPath: './out',
+    tests: [{ vars: { n: 1 } }],
+    defaultTest: { vars: { n: 0 } },
+    scenarios: undefined,
+    providers: ['echo', provider],
+    prompts: ['hello'],
+    description: 'config: example',
+  };
+  const result = writePromptfooConfig(config, file, ['generated', 'plugins: two']);
+  const yaml = fs.readFileSync(file, 'utf8');
+  expect(yaml.split('\n').slice(0, 3)).toEqual([
+    '# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json',
+    '# generated',
+    '# plugins: two',
+  ]);
+  const saved = load(yaml) as object;
+  const keys = ['description', 'prompts', 'providers', 'defaultTest', 'tests', 'outputPath'];
+  expect(Object.keys(saved)).toEqual(keys);
+  expect(saved).toEqual({ ...config, providers: ['echo'] });
+  expect(Object.keys(result)).toEqual(keys);
+  expect(result.providers).toEqual(['echo', provider]);
+});
+
+it('writes a schema even for an empty document without optional headers', () => {
+  const file = path.join(directory, 'empty.yaml');
+  expect(writePromptfooConfig({}, file)).toEqual({});
+  const yaml = fs.readFileSync(file, 'utf8');
+  expect(yaml.split('\n')[0]).toBe(
+    '# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json',
+  );
+  expect(load(yaml)).toEqual({});
+});

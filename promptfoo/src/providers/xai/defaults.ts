@@ -1,0 +1,39 @@
+import { XAIResponsesProvider } from './responses';
+import { createXAITextProvider } from './text';
+
+import type { DefaultProviders, EnvOverrides } from '../../types/index';
+
+// Keep automatic defaults on a model available to both US and EU accounts.
+// Grok 4.5 can still be selected explicitly where it is available.
+const DEFAULT_XAI_MODEL = 'grok-4.3';
+
+export function getXAIProviders(
+  env?: EnvOverrides,
+): Pick<
+  DefaultProviders,
+  | 'gradingJsonProvider'
+  | 'gradingProvider'
+  | 'suggestionsProvider'
+  | 'synthesizeProvider'
+  | 'webSearchProvider'
+> {
+  const gradingProvider = createXAITextProvider(DEFAULT_XAI_MODEL, { env });
+  const gradingJsonProvider = createXAITextProvider(DEFAULT_XAI_MODEL, {
+    env,
+    config: { response_format: { type: 'json_object' } },
+  });
+
+  return {
+    gradingJsonProvider,
+    gradingProvider,
+    suggestionsProvider: gradingProvider,
+    synthesizeProvider: gradingProvider,
+    webSearchProvider: new XAIResponsesProvider(DEFAULT_XAI_MODEL, {
+      env,
+      config: {
+        store: false,
+        tools: [{ type: 'web_search' }],
+      },
+    }),
+  };
+}

@@ -1,0 +1,87 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+import { parseXlsxFile } from '../../src/util/xlsx';
+
+const read = vi.hoisted(() => vi.fn());
+vi.mock('read-excel-file/node', () => ({ default: read }));
+
+beforeEach(() => {
+  read.mockReset();
+});
+
+function workbook(...names: string[]) {
+  read.mockResolvedValueOnce(names.map((sheet) => ({ sheet, data: [['origin'], [sheet]] })));
+}
+
+it('maps headers and stringifies cells, using empty strings for missing values', async () => {
+  read.mockResolvedValueOnce([
+    {
+      sheet: 'Cells',
+      data: [
+        ['amount', 'flag', 'note'],
+        [0, false, null],
+        [12, true],
+      ],
+    },
+  ]);
+  expect(await parseXlsxFile('file.xlsx')).toEqual([
+    { amount: '0', flag: 'false', note: '' },
+    { amount: '12', flag: 'true', note: '' },
+  ]);
+});
+
+it.each([
+  ['', 'Summary'],
+  ['#', 'Summary'],
+  ['#2', 'Raw data'],
+  ['#+2', 'Raw data'],
+  ['#Raw data', 'Raw data'],
+  ['#1H', '1H'],
+  ['#2024-Q1', '2024-Q1'],
+  ['#2.9', '2.9'],
+])('opens the workbook itself and selects the sheet specified by %j', async (suffix, origin) => {
+  workbook('Summary', 'Raw data', '1H', '2024-Q1', '2.9');
+  expect(await parseXlsxFile('book.xlsx' + suffix)).toEqual([{ origin }]);
+  expect(read.mock.lastCall?.[0]).toBe('book.xlsx');
+});
+
+it.each([0, -1, 3])('rejects out-of-range sheet index %i', async (index) => {
+  workbook('Summary', 'Raw data');
+  await expect(parseXlsxFile('book.xlsx#' + index)).rejects.toThrow(
+    'Sheet index ' + index + ' is out of range',
+  );
+});
+
+it('lists available sheets for a missing digit-prefixed name', async () => {
+  workbook('Summary', 'Raw data');
+  await expect(parseXlsxFile('book.xlsx#1H')).rejects.toThrow(
+    'Sheet "1H" not found. Available sheets: Summary, Raw data',
+  );
+});
+
+it.each([
+  { rows: [], error: 'is empty' },
+  { rows: [[null, ''], ['data']], error: 'has no valid column headers' },
+  { rows: [['header']], error: 'is empty' },
+  { rows: [['header'], [' '], [null]], error: 'contains only empty data' },
+])('reports that the selected sheet $error', async ({ rows, error }) => {
+  read.mockResolvedValueOnce([{ sheet: 'Broken', data: rows }]);
+  await expect(parseXlsxFile('book.xlsx')).rejects.toThrow('Sheet "Broken" ' + error);
+});
+
+it('reports an empty workbook and attributes read failures to the requested file', async () => {
+  workbook();
+  await expect(parseXlsxFile('file.xlsx')).rejects.toThrow('Excel file has no sheets');
+  read.mockRejectedValueOnce(Object.assign(new Error('missing'), { code: 'ENOENT' }));
+  await expect(parseXlsxFile('file.xlsx#2')).rejects.toThrow(/^File not found: file\.xlsx$/);
+  read.mockRejectedValueOnce(new Error('malformed XML'));
+  await expect(parseXlsxFile('file.xlsx#2')).rejects.toThrow(
+    'Failed to parse Excel file file.xlsx#2: malformed XML',
+  );
+});
+
+it('reads the first matching sheet when names repeat', async () => {
+  read.mockResolvedValueOnce(
+    ['first', 'second'].map((origin) => ({ sheet: 'Raw', data: [['origin'], [origin]] })),
+  );
+  expect(await parseXlsxFile('book.xlsx#Raw')).toEqual([{ origin: 'first' }]);
+});

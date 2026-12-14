@@ -1,0 +1,1 @@
+[{ "role": "{{speaker}}", "content": "{{name|upper}}/{{empty}}/{{absent}}" }]

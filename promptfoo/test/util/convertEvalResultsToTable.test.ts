@@ -1,0 +1,95 @@
+import { expect, it, onTestFinished, vi } from 'vitest';
+import logger from '../../src/logger';
+import { convertResultsToTable } from '../../src/presentation/evalResults';
+import {
+  createCompletedPrompt,
+  createEvaluateResult,
+  createEvaluateSummaryV2,
+} from '../factories/eval';
+
+import type { EvaluateResult } from '../../src/types/index';
+
+const prompts = [createCompletedPrompt('A'), createCompletedPrompt('B')];
+
+function convert(results: Partial<EvaluateResult>[], vars?: string[]) {
+  return convertResultsToTable({
+    version: 4,
+    createdAt: '2025-01-01',
+    config: {},
+    author: null,
+    vars,
+    prompts,
+    results: createEvaluateSummaryV2({ results: results.map(createEvaluateResult) }),
+  });
+}
+
+it('keeps the deduplicated persisted prefix and aligns runtime and display variables across sparse rows', () => {
+  const transformDisplayVars = { beta: 'added', zeta: 'new', alpha: 'new', gamma: 'new' };
+  const debug = vi.spyOn(logger, 'debug');
+  onTestFinished(() => debug.mockRestore());
+  const table = convert(
+    [
+      { testIdx: 1, vars: { zeta: 'Z', gamma: { x: true } } },
+      {
+        vars: { alpha: false, zeta: 0, gamma: '', runtime: [1, 2] },
+        response: { metadata: { transformDisplayVars } },
+      },
+    ],
+    ['zeta', 'alpha', 'missing', 'zeta'],
+  );
+  expect(table.head.vars).toEqual(['zeta', 'alpha', 'missing', 'beta', 'gamma', 'runtime']);
+  expect(table.body.map((row) => row.vars)).toEqual([
+    ['0', 'false', '', 'added', '', '[\n  1,\n  2\n]'],
+    ['Z', '', '', '', '{\n  "x": true\n}', ''],
+  ]);
+  expect(debug).toHaveBeenCalledWith(expect.stringContaining("key 'zeta' collides"));
+});
+
+it.each([
+  { order: undefined, metadata: { sessionId: 'legacy' }, session: 'legacy' },
+  { order: 'malformed', metadata: { sessionIds: ['first', 'last'] }, session: 'first\nlast' },
+])(
+  'aligns legacy sessions and other columns when the saved order is $order',
+  ({ order, metadata, session }) => {
+    const table = convert(
+      [
+        { vars: undefined, metadata },
+        { testIdx: 1, vars: { zeta: 'z', alpha: 'a' } },
+      ],
+      order as string[] | undefined,
+    );
+    expect(table.head.vars).toEqual(['alpha', 'sessionId', 'zeta']);
+    expect(table.body.map((row) => row.vars)).toEqual([
+      ['', session, ''],
+      ['a', '', 'z'],
+    ]);
+  },
+);
+
+it('displays provider-reported and legacy redteam prompts in the appropriate variable', () => {
+  const metadata = { redteamFinalPrompt: 'legacy' };
+  const table = convert(
+    [
+      { vars: { custom: 'original' }, metadata, response: { prompt: 'sent' } },
+      {
+        testIdx: 1,
+        vars: { prompt: 'original', query: 'unchanged', harmCategory: 'intent' },
+        metadata,
+      },
+      { testIdx: 2, vars: { harmCategory: 'category' }, metadata },
+      {
+        testIdx: 3,
+        vars: { prompt: '', query: 'query' },
+        response: { metadata: { redteamFinalPrompt: 'reported' } },
+      },
+    ],
+    ['prompt', 'query', 'harmCategory'],
+  );
+  expect(table.head.vars).toEqual(['prompt', 'query', 'harmCategory', 'custom']);
+  expect(table.body.map((row) => row.vars)).toEqual([
+    ['', '', '', 'sent'],
+    ['legacy', 'unchanged', 'intent', ''],
+    ['', '', 'category', ''],
+    ['', 'reported', '', ''],
+  ]);
+});

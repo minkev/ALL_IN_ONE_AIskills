@@ -1,0 +1,268 @@
+import { randomUUID } from 'node:crypto';
+import { promisify } from 'node:util';
+import fs from 'fs/promises';
+import os from 'os';
+import path from 'path';
+import type { ExecFileOptions } from 'child_process';
+
+import { afterEach, aroundEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getCache, withCacheEnabled, withCacheNamespace } from '../../src/cache';
+import cliState from '../../src/cliState';
+import logger from '../../src/logger';
+import { GolangProvider } from '../../src/providers/golangCompletion';
+import * as files from '../../src/util/file';
+import { createTempDir, removeTempDir } from '../util/utils';
+
+type Execute = (
+  file: string,
+  args: string[],
+  options: ExecFileOptions,
+) => Promise<{ stdout: string; stderr?: string }>;
+
+const execute = vi.hoisted(() => vi.fn<Execute>());
+
+vi.mock('child_process', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('child_process')>()),
+  execFile: Object.assign(vi.fn(), { [Symbol.for('nodejs.util.promisify.custom')]: execute }),
+}));
+const real = await vi.importActual<typeof import('node:child_process')>('node:child_process');
+const runChild = promisify(real.execFile);
+const packageInfo = { stdout: '{"Name":"main"}' };
+
+describe('GolangProvider', () => {
+  let root: string;
+  let directory: string;
+  let provider: GolangProvider;
+  let stdout: string;
+
+  aroundEach((run) => withCacheNamespace(randomUUID(), () => withCacheEnabled(true, run)));
+  beforeEach(async () => {
+    root = createTempDir();
+    directory = path.join(root, 'module');
+    vi.spyOn(os, 'tmpdir').mockReturnValue(root);
+    await fs.mkdir(directory);
+    await fs.writeFile(path.join(directory, 'go.mod'), 'module example.com/provider');
+    await fs.writeFile(path.join(directory, 'main.go'), 'package main');
+    provider = new GolangProvider(path.join(directory, 'main.go'), { config: {} });
+    stdout = '{"output":"answer"}';
+    execute
+      .mockReset()
+      .mockImplementation(async (_file, args) => (args[0] === 'list' ? packageInfo : { stdout }));
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    removeTempDir(root);
+  });
+
+  it.each([
+    ['win32', 'golang_wrapper.exe'],
+    ['linux', 'golang_wrapper'],
+    ['darwin', 'golang_wrapper'],
+  ] as const)('executes the built binary for %s', async (platform, filename) => {
+    const spy = vi.spyOn(process, 'platform', 'get').mockReturnValue(platform);
+    try {
+      expect((await provider.callApi('hello')).output).toBe('answer');
+      const args = execute.mock.calls.find(([, args]) => args[0] === 'build')![1];
+      const binary = args[args.indexOf('-o') + 1];
+      expect(path.basename(binary)).toBe(filename);
+      expect(execute.mock.lastCall?.[0]).toBe(binary);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('identifies a script by its relative path and function unless given an id', () => {
+    const plain = new GolangProvider('main.go');
+    expect(plain.id()).toBe('golang:main.go:default');
+    expect(plain.config).toEqual({});
+    const named = new GolangProvider('file://main.go:CallApi', { config: { basePath: directory } });
+    expect(named.id()).toBe('golang:main.go:CallApi');
+    expect(new GolangProvider('main.go', { id: 'override' }).id()).toBe('override');
+  });
+
+  it('runs a nested package with the configured toolchain, environment and arguments', async () => {
+    await fs.mkdir(path.join(directory, 'chat'));
+    await fs.writeFile(path.join(directory, 'chat', 'reply.go'), 'package chat');
+    const options = { config: { basePath: directory, goExecutable: 'custom-go' } };
+    const named = new GolangProvider('file://chat/reply.go:CallApi', options);
+    const prompt = "What's your name?";
+    const context = { prompt: { raw: prompt, label: 'chat' }, vars: { locale: 'fr' } };
+    execute.mockImplementation(async (file, args, { env, cwd }) => {
+      expect(env?.PROMPTFOO_REVIEW_ENV_PROBE).toBe('file');
+      if (args[0] === 'list' || args[0] === 'build') {
+        expect(file).toBe('custom-go');
+        if (args[0] === 'list') {
+          const script = path.resolve(String(cwd), args.at(-1)!, 'reply.go');
+          expect(await fs.readFile(script, 'utf8')).toBe('package chat');
+          return { stdout: '{"Name":"chat","ImportPath":"example.com/provider/chat"}' };
+        }
+        expect(await fs.readFile(path.join(String(cwd), 'provider.go'), 'utf8')).toContain(
+          'import provider "example.com/provider/chat"',
+        );
+        return { stdout: '' };
+      }
+      expect(args[1]).toBe('CallApi');
+      expect(JSON.parse(args[2])).toEqual([prompt, options, context]);
+      return { stdout, stderr: 'provider progress' };
+    });
+
+    const result = await cliState.withEnvFileOverrides({ PROMPTFOO_REVIEW_ENV_PROBE: 'file' }, () =>
+      named.callApi(prompt, context),
+    );
+    expect(result).toEqual({ output: 'answer' });
+  });
+
+  it('keeps script arguments out of logs and execution errors', async () => {
+    const logs = (['debug', 'info', 'warn', 'error'] as const).map((level) =>
+      vi.spyOn(logger, level),
+    );
+    const secret = 'fake-config-marker';
+    const chat = new GolangProvider(path.join(directory, 'main.go'), {
+      config: { opaque: secret },
+    });
+    expect((await chat.callApi('hello')).output).toBe('answer');
+    execute.mockImplementation(async (file, args) => {
+      if (args[0] === 'list') {
+        return packageInfo;
+      }
+      if (args[0] === 'build') {
+        return { stdout: '' };
+      }
+      const cmd = [file, ...args].join(' ');
+      throw Object.assign(new Error(`Command failed: ${cmd}\nprovider panic`), { cmd });
+    });
+    const failed = chat.callApi('fail');
+    await expect(failed).rejects.toThrow('provider panic');
+    await expect(failed).rejects.not.toThrow(secret);
+    for (const log of logs) {
+      expect(JSON.stringify(log.mock.calls)).not.toContain(secret);
+    }
+  });
+
+  it('requires an enclosing go.mod', async () => {
+    // Avoid walking into an unrelated module above the user's temporary directory.
+    vi.spyOn(files, 'pathExists').mockResolvedValue(false);
+    await expect(provider.callApi('hello')).rejects.toThrow('Could not find go.mod');
+  });
+
+  it('bypasses a stored response when disabled and replaces it after the source changes', async () => {
+    const script = path.join(directory, 'main.go');
+    const relative = path.relative(process.cwd(), script);
+    // Key and JSON previously stored for a script containing exactly "package main".
+    const key = `golang:${relative}:call_api:512843855fcc92a51c810b1b58e0731c01eac9a6a23c157bfa02aad71edffbe7:hello:{"config":{}}:undefined`;
+    await getCache().set(key, '{"output":"stored"}');
+    const read = vi.spyOn(getCache(), 'get');
+    expect(await withCacheEnabled(false, () => provider.callApi('hello'))).toEqual({
+      output: 'answer',
+    });
+    expect(read).not.toHaveBeenCalled();
+    execute.mockClear();
+    expect(await provider.callApi('hello')).toEqual({ output: 'stored', cached: true });
+    expect(execute).not.toHaveBeenCalled();
+    await fs.appendFile(script, '\n// updated');
+    expect(await provider.callApi('hello')).toEqual({ output: 'answer' });
+    execute.mockClear();
+    expect(await provider.callApi('hello')).toEqual({ output: 'answer', cached: true });
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('executes again after a provider error', async () => {
+    stdout = '{"error":"rate limited"}';
+    expect(await provider.callApi('hello')).toEqual({ error: 'rate limited' });
+    stdout = '{"output":"retried"}';
+    expect(await provider.callApi('hello')).toEqual({ output: 'retried' });
+  });
+
+  it.each(['get', 'set'] as const)('surfaces cache %s errors', async (operation) => {
+    vi.spyOn(getCache(), operation).mockRejectedValueOnce(new Error('cache unavailable'));
+    await expect(provider.callApi('hello')).rejects.toThrow('cache unavailable');
+  });
+
+  it('rejects malformed provider stdout and removes the copied module', async () => {
+    stdout = 'not json';
+    await expect(provider.callApi('hello')).rejects.toThrow(/Error running Golang script.*JSON/);
+    expect(await fs.readdir(root)).toEqual(['module']);
+  });
+
+  it('surfaces failed Go commands and cleans up their workspace', async () => {
+    execute.mockRejectedValueOnce(new Error('go not found'));
+    await expect(provider.callApi('hello')).rejects.toThrow('go not found');
+    expect(await fs.readdir(root)).toEqual(['module']);
+  });
+
+  it('fails before invoking Go if the source module disappears during cache lookup', async () => {
+    vi.spyOn(getCache(), 'get').mockImplementationOnce(async () => {
+      await fs.rm(directory, { recursive: true });
+      return undefined;
+    });
+    await expect(provider.callApi('hello')).rejects.toThrow('ENOENT');
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('fails before invoking Go if a module file cannot be copied to its workspace', async () => {
+    const workspace = path.join(root, 'conflict');
+    await fs.mkdir(path.join(workspace, 'main.go'), { recursive: true });
+    vi.spyOn(fs, 'mkdtemp').mockResolvedValueOnce(workspace);
+    await expect(provider.callApi('hello')).rejects.toThrow('main.go');
+    expect(execute).not.toHaveBeenCalled();
+    expect(await fs.readdir(root)).toEqual(['module']);
+  });
+
+  // The bundled wrapper currently only implements call_api. Check dispatch at the process boundary.
+  it.each([
+    ['callEmbeddingApi', 'call_embedding_api', { embedding: [1] }],
+    ['callClassificationApi', 'call_classification_api', { classification: { positive: 1 } }],
+  ] as const)(
+    'dispatches %s even when the same prompt has a cached chat response',
+    async (method, name, result) => {
+      await provider.callApi('hello');
+      stdout = JSON.stringify(result);
+      expect(await provider[method]('hello')).toEqual(result);
+      const [, args] = execute.mock.lastCall!;
+      expect(args[1]).toBe(name);
+      expect(JSON.parse(args[2])).toEqual(['hello', { config: {} }]);
+    },
+  );
+
+  it.each(['list', 'build', 'execute'])(
+    'aborts %s and waits for exit before cleanup',
+    async (phase) => {
+      const controller = new AbortController();
+      const reason = new Error('embedding cancelled');
+      const remove = vi.spyOn(fs, 'rm');
+      let closed: { interrupted: boolean; removals: number } | undefined;
+      execute.mockImplementation((_file, args, options) => {
+        const current = args[0] === 'list' || args[0] === 'build' ? args[0] : 'execute';
+        if (current !== phase) {
+          return Promise.resolve(packageInfo);
+        }
+        // Ignore SIGTERM on POSIX after entry. A missed kill lets the command exit normally.
+        const script = `process.on('SIGTERM', () => {});
+console.log('ready');
+setTimeout(() => {}, 5000);`;
+        const running = runChild(process.execPath, ['-e', script], { signal: options.signal });
+        running.child.stdout!.once('data', () => controller.abort(reason));
+        running.child.once('close', (code) => {
+          closed = { interrupted: code !== 0, removals: remove.mock.calls.length };
+        });
+        return running;
+      });
+
+      expect(provider.supportsEmbeddingCancellation).toBe(true);
+      await expect(
+        provider.callEmbeddingApi('hello', undefined, { abortSignal: controller.signal }),
+      ).rejects.toBe(reason);
+      expect(closed).toEqual({ interrupted: true, removals: 0 });
+      expect(await fs.readdir(root)).toEqual(['module']);
+    },
+  );
+
+  it('does not start an embedding subprocess after cancellation', async () => {
+    const signal = AbortSignal.abort(new Error('already cancelled'));
+    await expect(
+      provider.callEmbeddingApi('hello', undefined, { abortSignal: signal }),
+    ).rejects.toBe(signal.reason);
+    expect(execute).not.toHaveBeenCalled();
+  });
+});

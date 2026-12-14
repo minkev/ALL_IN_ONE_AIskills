@@ -1,0 +1,113 @@
+import { describe, expect, it } from 'vitest';
+import { matchesContextFaithfulness } from '../../src/matchers/rag';
+import { createCompletedResponse } from '../factories/literalFixtures';
+import { createMockProvider } from '../factories/provider';
+import { mockHttp } from '../providers/mockHttp';
+import { mockProcessEnv } from '../util/utils';
+
+describe('matchesContextFaithfulness', () => {
+  const header = 'Final verdict for each statement in order: ';
+  const claims = 'Refunds are free.\nIt takes a week.\nKeep your receipt.\n';
+  const firstUsage = { total: 3, prompt: 1, completion: 2 };
+  const secondUsage = { total: 8, prompt: 6, completion: 2 };
+
+  const send = mockHttp('OPENAI_');
+
+  it('scores the final verdicts and accounts for both grading calls', async () => {
+    mockProcessEnv({ OPENAI_API_KEY: 'test-key' });
+    const verdict = 'Preliminary verdict: no\n' + header + 'Yes. No. Yes.';
+    for (const output of [claims, verdict]) {
+      send.mockResolvedValueOnce(Response.json(createCompletedResponse(output)));
+    }
+    const result = await matchesContextFaithfulness(
+      'Can I return a book?',
+      'Yes, with a receipt.',
+      'Free book returns',
+      0.6,
+      undefined,
+      { context: 'old policy' },
+    );
+
+    const [extract, verify] = await Promise.all(send.mock.calls.map(([request]) => request.json()));
+    expect(extract.text?.format?.type ?? 'text').toBe('text');
+    expect(verify.text?.format?.type ?? 'text').toBe('text');
+    expect(JSON.stringify(extract.input)).toContain('Can I return a book?');
+    expect(JSON.stringify(extract.input)).toContain('Yes, with a receipt.');
+    const prompt = JSON.stringify(verify.input);
+    expect(prompt).toContain('Free book returns');
+    expect(prompt).toContain('Keep your receipt.');
+    expect(prompt).not.toContain('old policy');
+    expect(result).toMatchObject({
+      pass: true,
+      score: expect.closeTo(2 / 3, 6),
+      reason: expect.stringContaining('0.67 is >= 0.6'),
+      tokensUsed: {
+        total: 20,
+        prompt: 10,
+        completion: 10,
+        cached: 0,
+        numRequests: 2,
+        completionDetails: expect.any(Object),
+      },
+    });
+  });
+
+  it.each([
+    [header + 'Yes.', 1 / 3],
+    ['Statement 1\nverdict: yes', 1 / 3],
+    ['verdict: no\nverdict: no\nverdict: no\nverdict: no', 0],
+  ] as const)(
+    'scores three claims with incomplete or excess verdicts %j',
+    async (output, score) => {
+      const provider = createMockProvider();
+      provider.callApi.mockResolvedValueOnce({ output: claims }).mockResolvedValueOnce({ output });
+      await expect(
+        matchesContextFaithfulness('Fee?', 'Free.', 'No fees.', 0.5, { provider }),
+      ).resolves.toMatchObject({
+        pass: false,
+        score: expect.closeTo(score, 6),
+        reason: expect.stringContaining('< 0.5'),
+      });
+    },
+  );
+
+  it.each([
+    [{ error: 'extractor unavailable' }, 'extractor unavailable'],
+    [{ output: '   ' }, 'Could not extract'],
+  ] as const)('stops after failed claim extraction %j', async (response, reason) => {
+    const provider = createMockProvider({ response: { ...response, tokenUsage: firstUsage } });
+    await expect(
+      matchesContextFaithfulness('Fee?', 'Free.', 'No fees.', 0, { provider }),
+    ).resolves.toMatchObject({
+      pass: false,
+      score: 0,
+      reason: expect.stringContaining(reason),
+      metadata: { graderError: true },
+      tokensUsed: firstUsage,
+    });
+    expect(provider.callApi).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [{ error: 'verifier unavailable' }, 'verifier unavailable'],
+    [{ output: 'I cannot grade this claim.' }, 'Could not parse'],
+    [{ output: header + 'Yes. Unable to determine.' }, 'Could not parse'],
+  ] as const)(
+    'tags a failed verdict %j and retains both calls’ usage',
+    async (response, reason) => {
+      const provider = createMockProvider();
+      provider.callApi
+        .mockResolvedValueOnce({ output: claims, tokenUsage: firstUsage })
+        .mockResolvedValueOnce({ ...response, tokenUsage: secondUsage });
+      await expect(
+        matchesContextFaithfulness('Fee?', 'Free.', 'No fees.', 0, { provider }),
+      ).resolves.toMatchObject({
+        pass: false,
+        score: 0,
+        reason: expect.stringContaining(reason),
+        metadata: { graderError: true },
+        tokensUsed: { total: 11 },
+      });
+    },
+  );
+});

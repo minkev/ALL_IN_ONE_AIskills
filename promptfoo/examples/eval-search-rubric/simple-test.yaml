@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Check Node.js release status with search
+prompts:
+  - 'Node.js {{version}} is a supported LTS release.'
+providers: [echo]
+tests:
+  - vars:
+      version: '22'
+    assert:
+      - type: search-rubric
+        value: 'The release is in Active LTS or Maintenance LTS according to the Node.js release schedule.'
+  - vars:
+      version: '10'
+    assert:
+      - type: not-search-rubric
+        value: 'The release is in Active LTS or Maintenance LTS according to the Node.js release schedule.'

@@ -1,0 +1,20 @@
+{
+  "name": "@promptfoo/opentelemetry-tracing-example",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "OpenTelemetry tracing integration with Promptfoo evaluations",
+  "scripts": {
+    "eval": "promptfoo eval",
+    "view": "promptfoo view"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/context-async-hooks": "^3.0.0",
+    "@opentelemetry/core": "3.1.2",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.0.0",
+    "@opentelemetry/sdk-trace": "^3.0.0",
+    "@opentelemetry/semantic-conventions": "^1.39.0"
+  }
+}

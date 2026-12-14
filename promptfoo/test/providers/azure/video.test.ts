@@ -1,0 +1,220 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  AzureVideoProvider,
+  validateAzureVideoDimensions,
+  validateAzureVideoDuration,
+} from '../../../src/providers/azure/video';
+import { generateVideoCacheKey } from '../../../src/providers/video';
+import { isProviderResponseRateLimited } from '../../../src/scheduler/types';
+import { getMediaStorage, resetMediaStorage } from '../../../src/storage';
+import * as configDirectory from '../../../src/util/config/manage';
+import { createDeferred, createTempDir, removeTempDir } from '../../util/utils';
+import { mockHttp } from '../mockHttp';
+
+import type { AzureVideoOptions } from '../../../src/providers/azure/types';
+
+const http = mockHttp('AZURE_');
+let dir: string;
+beforeEach(() => {
+  dir = createTempDir();
+  vi.spyOn(configDirectory, 'getConfigDirectoryPath').mockReturnValue(dir);
+  vi.stubEnv('PROMPTFOO_MEDIA_PATH', undefined);
+  resetMediaStorage();
+});
+afterEach(() => {
+  vi.useRealTimers();
+  resetMediaStorage();
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+  removeTempDir(dir);
+});
+const provider = (config: AzureVideoOptions = {}, id?: string) =>
+  new AzureVideoProvider('studio', {
+    config: { apiHost: 'video.example', apiKey: 'key', ...config },
+    id,
+  });
+const inpaint = [{ frame_index: 0, type: 'image' as const, file_name: 'sky.png' }];
+const root = 'https://video.example/openai/v1/video/generations';
+const create = () => http.mockResolvedValueOnce(Response.json({ id: 'job-123', status: 'queued' }));
+const complete = () =>
+  http.mockResolvedValueOnce(
+    Response.json({ status: 'succeeded', generations: [{ id: 'render-42' }] }),
+  );
+const download = (content: string) => http.mockResolvedValueOnce(new Response(content));
+
+describe('Azure video generation', () => {
+  it('creates, polls, downloads, and replays the stored generation', async () => {
+    vi.useFakeTimers();
+    const firstPoll = createDeferred<void>();
+    create();
+    http.mockImplementationOnce(async () => {
+      firstPoll.resolve();
+      return Response.json({ status: 'running' });
+    });
+    complete();
+    download('video bytes');
+    const p = provider({ poll_interval_ms: 1000 });
+    expect(p.id()).toBe('azure:video:studio');
+    const pending = p.callApi('Clouds');
+    await firstPoll.promise;
+    await vi.advanceTimersByTimeAsync(999);
+    expect(http).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(http).toHaveBeenCalledTimes(4);
+    const result = await pending;
+    expect(result).toMatchObject({
+      cached: false,
+      cost: 0.5,
+      video: { id: 'render-42', format: 'mp4', size: '1280x720', duration: 5, model: 'studio' },
+      metadata: {
+        provider: 'azure',
+        jobId: 'job-123',
+        generationId: 'render-42',
+        deploymentName: 'studio',
+      },
+    });
+    const key = result.video!.storageRef!.key!;
+    expect(result.video!.url).toBe('storageRef:' + key);
+    expect(result.output).toBe(`[Video: Clouds](storageRef:${key})`);
+    expect(await getMediaStorage().retrieveWithMetadata!(key)).toEqual({
+      data: Buffer.from('video bytes'),
+      contentType: 'video/mp4',
+    });
+    const openAiKey = generateVideoCacheKey({
+      provider: 'openai',
+      model: 'studio',
+      size: '1280x720',
+      seconds: 5,
+      prompt: 'Clouds',
+    });
+    expect(result.metadata!.cacheKey).not.toBe(openAiKey);
+    resetMediaStorage();
+    expect(await provider().callApi('Clouds')).toMatchObject({
+      cached: true,
+      cost: 0,
+      latencyMs: 0,
+      output: result.output,
+      video: { storageRef: { key } },
+    });
+    const poll = root + '/jobs/job-123?api-version=preview';
+    expect(http.mock.calls.map(([req]) => [req.method, req.url])).toEqual([
+      ['POST', root + '/jobs?api-version=preview'],
+      ['GET', poll],
+      ['GET', poll],
+      ['GET', root + '/render-42/content/video?api-version=preview'],
+    ]);
+    expect(await http.mock.calls[0][0].json()).toEqual({
+      model: 'studio',
+      prompt: 'Clouds',
+      width: 1280,
+      height: 720,
+      n_seconds: 5,
+      n_variants: 1,
+    });
+    for (const [req] of http.mock.calls) {
+      expect(req.headers.get('api-key')).toBe('key');
+    }
+  });
+
+  it('sends custom job options and starts a separate job when the prompt changes', async () => {
+    const p = provider(
+      {
+        apiVersion: 'custom',
+        width: 1920,
+        height: 1080,
+        n_seconds: 20,
+        n_variants: 2,
+        inpaint_items: inpaint,
+      },
+      'movie',
+    );
+    expect(p.id()).toBe('movie');
+    for (const prompt of ['Clouds', 'Sun']) {
+      create();
+      complete();
+      download(prompt);
+      const result = await p.callApi(prompt);
+      expect(result).toMatchObject({
+        cached: false,
+        cost: 2,
+        video: { size: '1920x1080', duration: 20 },
+      });
+    }
+    expect(await http.mock.calls[3][0].json()).toEqual({
+      model: 'studio',
+      prompt: 'Sun',
+      width: 1920,
+      height: 1080,
+      n_seconds: 20,
+      n_variants: 2,
+      inpaint_items: inpaint,
+    });
+    for (const [req] of http.mock.calls) {
+      expect(new URL(req.url).searchParams.get('api-version')).toBe('custom');
+    }
+  });
+
+  it('supports the Azure sizes and durations', () => {
+    for (const [width, height] of [
+      [480, 480],
+      [854, 480],
+      [720, 720],
+      [1280, 720],
+      [1080, 1080],
+      [1920, 1080],
+    ]) {
+      expect(validateAzureVideoDimensions(width, height).valid, `${width}x${height}`).toBe(true);
+    }
+    for (const duration of [5, 10, 15, 20] as const) {
+      expect(validateAzureVideoDuration(duration).valid).toBe(true);
+    }
+  });
+
+  it('rejects invalid dimensions, duration or endpoint before starting a job', async () => {
+    expect((await provider({ width: 100 }).callApi('Clouds')).error).toMatch(/100x720.*1280x720/);
+    // @ts-expect-error invalid duration from untyped configuration
+    expect((await provider({ n_seconds: 8 }).callApi('Clouds')).error).toMatch(/video duration/);
+    await expect(provider({ apiHost: undefined }).callApi('Clouds')).rejects.toThrow(
+      'Azure API base URL',
+    );
+    expect(http).not.toHaveBeenCalled();
+  });
+
+  it('reports the job creation diagnostic', async () => {
+    http.mockResolvedValueOnce(
+      Response.json({ error: { message: 'invalid model' } }, { status: 400 }),
+    );
+    expect((await provider().callApi('Clouds')).error).toContain('400: invalid model');
+    expect(http).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [{ status: 'failed', failure_reason: 'blocked' }, 'blocked'],
+    [{ status: 'succeeded', generations: [] }, 'No video generations returned'],
+  ] as const)('stops without downloading after status %j', async (job, error) => {
+    create();
+    http.mockResolvedValueOnce(Response.json(job));
+    expect((await provider().callApi('Clouds')).error).toContain(error);
+    expect(http).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([404, 429])(
+    'reports HTTP %i during video download and retries the job',
+    async (status) => {
+      create();
+      complete();
+      http.mockResolvedValueOnce(new Response(null, { status, statusText: '' }));
+      const p = provider();
+      const result = await p.callApi('Clouds');
+      expect(result.error).toContain('Failed to download video: HTTP ' + status);
+      expect(isProviderResponseRateLimited(result, undefined)).toBe(status === 429);
+      create();
+      complete();
+      download('available');
+      expect(await p.callApi('Clouds')).toMatchObject({
+        cached: false,
+        video: { id: 'render-42' },
+      });
+    },
+  );
+});
