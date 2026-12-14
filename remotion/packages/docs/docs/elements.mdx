@@ -1,0 +1,70 @@
+---
+image: https://remotion.media/docs/generated/articles-docs-elements.png
+title: Elements
+description: Reusable, sharable and composable video components, published in Element Libraries.
+---
+
+import {TableOfContents} from './elements/TableOfContents';
+
+# Elements
+
+<video
+  src="https://remotion.media/docs/elements/banner-2026-12-09-callout.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  style={{width: '100%', borderRadius: 'var(--ifm-global-radius)', marginBottom: 0, aspectRatio: '3 / 1'}}
+/><br/><br/>
+
+An Element is a video building block written as a React component, such as an animated title, background, chart, or caption style. Creators publish Elements on websites called [Element Libraries](/elements/libraries). Adding an Element copies its source code into your project.
+
+## Why use Elements
+
+### A standard way to share Remotion code
+
+Elements are installed the same way from every library: in one step from [Remotion Studio](/docs/studio), by an AI agent or with the CLI. The installation copies the source code and installs the dependencies.
+
+An Element can also bring its [assets](/docs/elements/libraries#asset-handling), such as images, sounds and videos, which are added to the public folder of your project.
+
+### You own the code
+
+The source of an Element is copied into your project as a regular component. You can restyle it, retime it or rewrite it.
+
+### Self-contained and reusable
+
+An Element is small and does one thing: a lower third, a marker stroke, a caption style. It is self-contained, so it works in any composition.
+
+- Layer Elements as overlays on top of an existing video.
+- Reuse the same Elements across projects to keep a consistent look.
+- Collect them into a [design system](/docs/design-systems) for a brand or a team.
+- Mix Elements from different libraries in one video.
+
+### Editable without code
+
+Elements can expose controls to the Inspector of [Remotion Studio](/docs/studio), so text, colors and timing can be changed visually. The code stays available for everything else.
+
+### Reuse existing work
+
+Adding an Element gives the same animation every time. The iterations that went into an Element do not need to be repeated.
+
+An AI agent can also take an Element as a starting point and adapt its code.
+
+## Using Elements
+
+[Remotion Studio](/docs/studio) has a browser for Element Libraries. Dragging an Element onto the canvas or clicking its install button adds it to the composition.
+
+<TableOfContents section="using" />
+
+## Creating Elements
+
+Elements are an open ecosystem. See [why to create Elements](/docs/elements/why-create).
+
+<TableOfContents section="creating" />
+
+## See also
+
+- [Element Libraries](/elements/libraries)
+- [Remotion Elements](/elements)
+- [Effects](/docs/effects)
+- [Transitions](/docs/transitioning)

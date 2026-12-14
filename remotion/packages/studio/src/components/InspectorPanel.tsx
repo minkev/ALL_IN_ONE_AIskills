@@ -1,0 +1,103 @@
+import React, {useContext, useMemo} from 'react';
+import type {_InternalTypes} from 'remotion';
+import {Internals} from 'remotion';
+import {AssetInspector} from './InspectorPanel/AssetInspector';
+import {InspectorMessage} from './InspectorPanel/common';
+import {CompositionInspector} from './InspectorPanel/CompositionInspector';
+import {getSameSequenceInspectorSelection} from './InspectorPanel/inspector-selection';
+import {MultiSequenceInspector} from './InspectorPanel/MultiSequenceInspector';
+import {SelectedInspector} from './InspectorPanel/SelectedInspector';
+import {container, scrollableContainer} from './InspectorPanel/styles';
+import {VERTICAL_SCROLLBAR_CLASSNAME} from './Menu/is-menu-item';
+import type {UpdaterFunction} from './RenderModal/SchemaEditor/ZodSwitch';
+import type {TimelineSelection} from './Timeline/TimelineSelection';
+
+export const InspectorPanel: React.FC<{
+	readonly composition: _InternalTypes['AnyComposition'] | null;
+	readonly currentDefaultProps: Record<string, unknown>;
+	readonly heading: React.ReactElement | null;
+	readonly readOnlyStudio: boolean;
+	readonly selectedItems: readonly TimelineSelection[];
+	readonly setDefaultProps: UpdaterFunction<Record<string, unknown>>;
+}> = ({
+	composition,
+	currentDefaultProps,
+	heading,
+	readOnlyStudio,
+	selectedItems,
+	setDefaultProps,
+}) => {
+	const {canvasContent} = useContext(Internals.CompositionManager);
+	const selection = useMemo(
+		() =>
+			selectedItems.length === 1
+				? selectedItems[0]
+				: getSameSequenceInspectorSelection(selectedItems),
+		[selectedItems],
+	);
+
+	if (selection !== null) {
+		return (
+			<SelectedInspector
+				heading={heading}
+				selection={selection}
+				readOnlyStudio={readOnlyStudio}
+			/>
+		);
+	}
+
+	let content: React.ReactNode = null;
+	if (selectedItems.length > 0) {
+		if (selectedItems.every((item) => item.type === 'sequence')) {
+			content = (
+				<MultiSequenceInspector
+					selections={selectedItems}
+					readOnlyStudio={readOnlyStudio}
+				/>
+			);
+		} else {
+			content = (
+				<InspectorMessage>
+					{selectedItems.length} items selected
+				</InspectorMessage>
+			);
+			if (heading === null) {
+				return <div style={container}>{content}</div>;
+			}
+		}
+	} else if (canvasContent?.type === 'asset') {
+		content = <AssetInspector readOnlyStudio={readOnlyStudio} />;
+	} else if (composition !== null) {
+		content = (
+			<CompositionInspector
+				composition={composition}
+				currentDefaultProps={currentDefaultProps}
+				readOnlyStudio={readOnlyStudio}
+				setDefaultProps={setDefaultProps}
+			/>
+		);
+	} else if (heading === null) {
+		return <div style={container} />;
+	}
+
+	const scrollableContent = (
+		<div
+			key={selectedItems.length > 0 ? 'selection' : canvasContent?.type}
+			style={scrollableContainer}
+			className={VERTICAL_SCROLLBAR_CLASSNAME}
+		>
+			{heading}
+			{content}
+		</div>
+	);
+
+	if (heading === null && selectedItems.length === 0) {
+		return scrollableContent;
+	}
+
+	return (
+		<div style={container} className="__remotion-inspector-viewport">
+			{scrollableContent}
+		</div>
+	);
+};

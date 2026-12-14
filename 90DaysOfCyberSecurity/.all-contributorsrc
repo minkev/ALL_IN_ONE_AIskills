@@ -1,0 +1,120 @@
+{
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 100,
+  "commit": false,
+  "commitType": "docs",
+  "commitConvention": "angular",
+  "contributors": [
+    {
+      "login": "farhanashrafdev",
+      "name": "Farhan Ashraf",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53370109?v=4",
+      "profile": "https://github.com/farhanashrafdev",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "Wanderer479",
+      "name": "Wanderer479",
+      "avatar_url": "https://avatars.githubusercontent.com/u/189002484?v=4",
+      "profile": "https://github.com/Wanderer479",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "MahadMuhammad",
+      "name": "Muhammad Mahad",
+      "avatar_url": "https://avatars.githubusercontent.com/u/95980383?v=4",
+      "profile": "https://github.com/MahadMuhammad",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "andreluis-oliveira",
+      "name": "André Oliveira",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53203742?v=4",
+      "profile": "https://github.com/andreluis-oliveira",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "ArbenP",
+      "name": "arbenp",
+      "avatar_url": "https://avatars.githubusercontent.com/u/62248907?v=4",
+      "profile": "https://github.com/ArbenP",
+      "contributions": [
+        "doc",
+        "bug"
+      ]
+    },
+    {
+      "login": "paduh",
+      "name": "paduh",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20698595?v=4",
+      "profile": "https://github.com/paduh",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "emmanuel-ferdman",
+      "name": "Emmanuel Ferdman",
+      "avatar_url": "https://avatars.githubusercontent.com/u/35470921?v=4",
+      "profile": "https://github.com/emmanuel-ferdman",
+      "contributions": [
+        "bug",
+        "doc"
+      ]
+    },
+    {
+      "login": "king-tri-ton",
+      "name": "King Triton",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53092931?v=4",
+      "profile": "https://github.com/king-tri-ton",
+      "contributions": [
+        "doc",
+        "translation"
+      ]
+    },
+    {
+      "login": "mradil04",
+      "name": "Mr",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199904212?v=4",
+      "profile": "https://github.com/mradil04",
+      "contributions": [
+        "design",
+        "example"
+      ]
+    },
+    {
+      "login": "cicada4O4",
+      "name": "Parth Dinesh Mane",
+      "avatar_url": "https://avatars.githubusercontent.com/u/254688267?v=4",
+      "profile": "http://parthmane.com",
+      "contributions": [
+        "question"
+      ]
+    },
+    {
+      "login": "LUser-12",
+      "name": "LUser-12",
+      "avatar_url": "https://avatars.githubusercontent.com/u/183823828?v=4",
+      "profile": "https://github.com/LUser-12",
+      "contributions": [
+        "ideas"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "skipCi": true,
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "projectName": "90DaysOfCyberSecurity",
+  "projectOwner": "farhanashrafdev"
+}

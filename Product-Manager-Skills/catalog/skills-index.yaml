@@ -1,0 +1,1257 @@
+generated_from: skills/*/SKILL.md
+count: 97
+skills:
+- name: acquisition-channel-advisor
+  description: Evaluate acquisition channels using unit economics, customer quality,
+    and scalability. Use when deciding whether to scale, test, or kill a growth channel.
+  type: interactive
+  path: skills/acquisition-channel-advisor/SKILL.md
+  bundle: deliver
+  motion: demand
+  intent: Guide product managers through evaluating whether to scale, test, or kill
+    an acquisition channel based on unit economics (CAC, LTV, payback), customer quality
+    (retention, NRR), and scalability (magic number, volume potential). Use this to
+    make data-driven go-to-market decisions and optimize channel mix for sustainable
+    growth.
+- name: activation-design
+  description: Define the moment a new customer first gets real value, then design
+    the shortest path to it. Use when trials stall, installs sit idle, or onboarding
+    is a checklist nobody finishes.
+  type: component
+  path: skills/activation-design/SKILL.md
+  bundle: deliver
+  motion: deepen
+  intent: Name the activation moment (the first time a customer gets the value they
+    bought for), measure the time to reach it, find what stands between sign-up or
+    delivery and that moment, and design the onboarding path, owner handoffs, and
+    checkpoints around it. Works for self-serve software, assisted onboarding, and
+    hardware commissioning, and ends with an activation metric the team can track.
+- name: agent-orchestration-advisor
+  description: Design multi-agent AI workflows with clear boundaries, handoffs, and
+    monitoring. Use when a complex PM task should run as parallel specialized agents
+    instead of one linear process.
+  type: interactive
+  path: skills/agent-orchestration-advisor/SKILL.md
+  bundle: develop
+  motion: delegate
+  intent: "Guide product managers through designing multi-agent workflows \u2014 breaking\
+    \ complex, repetitive tasks into parallel, specialized AI agents rather than linear,\
+    \ sequential processes. Covers the 4 dimensions of orchestration, agent boundary\
+    \ design, launch control tower monitoring, and evaluation frameworks."
+- name: ai-shaped-readiness-advisor
+  description: Assess whether your product work is AI-first or AI-shaped. Use when
+    evaluating AI maturity and choosing the next team capability to build.
+  type: interactive
+  path: skills/ai-shaped-readiness-advisor/SKILL.md
+  bundle: develop
+  motion: delegate
+  intent: Assess whether your product work is **"AI-first"** (using AI to automate
+    existing tasks faster) or **"AI-shaped"** (fundamentally redesigning how product
+    teams operate around AI capabilities). Use this to evaluate your readiness across
+    **5 essential PM competencies for 2026**, identify gaps, and get concrete recommendations
+    on which capability to build first.
+- name: altitude-horizon-framework
+  description: Understand the PM-to-Director transition through altitude and horizon
+    thinking. Use when diagnosing scope, time-horizon, or leadership-level gaps.
+  type: component
+  path: skills/altitude-horizon-framework/SKILL.md
+  bundle: drive
+  motion: demystify
+  intent: 'Defines the two-axis mental model that distinguishes Director-level thinking
+    from PM thinking: **Altitude** (how wide you zoom out) and **Horizon** (how far
+    ahead you look). Use this to understand what actually changes in the transition,
+    diagnose which transition zone is creating friction, and apply the Cascading Context
+    Map when organizational direction is vague or absent.'
+- name: ansoff-matrix
+  description: Map evidence-backed growth options across the Ansoff Matrix with risk-rated
+    sequencing. Use when the question is where the next tranche of growth comes from,
+    and at what risk.
+  type: workflow
+  path: skills/ansoff-matrix/SKILL.md
+  bundle: determine
+  motion: diagnose
+  intent: 'A researched Ansoff Matrix, not a brainstorm grid: market penetration,
+    market development, product development, and diversification, each quadrant populated
+    with candidate moves backed by documented signals, risk ratings that respect the
+    matrix''s risk gradient, and a recommended sequence with the assumption that breaks
+    it.'
+- name: assumption-mapping
+  description: List the assumptions behind an idea and rank them by importance and
+    evidence. Use when a plan feels solid and you need to find the beliefs it rests
+    on before you commit.
+  type: component
+  path: skills/assumption-mapping/SKILL.md
+  bundle: discover
+  motion: decode
+  intent: Surface the assumptions hiding inside an idea, a plan, or a business case,
+    sort them into desirable, usable, viable, feasible, and ethical risk types, and
+    place each on an importance by evidence map so the team tests the few that can
+    sink the idea first. Output is a ranked list that feeds the de-risking skills.
+- name: autonomous-investigation
+  description: 'The protocol behind every investigation skill. Use when AI research
+    must proceed without you: search-plan gate, Fact/Inference/Assumption labels,
+    confidence stacking, diffable outputs.'
+  type: workflow
+  path: skills/autonomous-investigation/SKILL.md
+  bundle: core
+  motion: core
+  intent: "Provide the canonical contract for autonomous research skills: a bounded\
+    \ question budget, a search-plan gate, three-level evidence labeling, do-not-invent\
+    \ lists, just-enough output, stable diffable schemas, and confidence stacking\
+    \ \u2014 so investigations are trustworthy, schedulable, and comparable run over\
+    \ run."
+- name: backlog-refinement-advisor
+  description: 'Get backlog items ready for planning: understood, small, testable.
+    Use when planning stalls on unclear tickets, or items keep growing and bouncing
+    back mid-sprint.'
+  type: interactive
+  path: skills/backlog-refinement-advisor/SKILL.md
+  bundle: develop
+  motion: drumbeat
+  intent: Guided triage from a messy backlog item to a ready one. Diagnoses what is
+    missing (the why, the scope, the acceptance, the size, or a dependency), recommends
+    the refinement move that fits (clarify, split, spike, or park), and defines "ready"
+    for this team so planning stops guessing. Right-sized so a small fix gets a sentence
+    and a risky epic gets a conversation.
+- name: battle-card-builder
+  description: "Research and draft a competitive battle card from public evidence\
+    \ \u2014 every claim labeled and sourced. Use when a rep needs a field-action\
+    \ card, not a research report."
+  type: workflow
+  path: skills/battle-card-builder/SKILL.md
+  bundle: define
+  motion: differentiate
+  intent: "Autonomous battle card construction: given your product and one competitor,\
+    \ the AI does the fieldwork \u2014 pricing pages, reviews, release notes, customer\
+    \ stories \u2014 and produces a field-action card with a source URL and Fact/Inference/Assumption\
+    \ label on every claim, sized to a rep's thirty seconds."
+- name: business-health-diagnostic
+  description: Diagnose SaaS business health across growth, retention, efficiency,
+    and capital. Use when preparing a business review or prioritizing urgent fixes.
+  type: interactive
+  path: skills/business-health-diagnostic/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: Diagnose overall SaaS business health by analyzing growth, retention, unit
+    economics, and capital efficiency metrics together. Use this to identify problems
+    early, prioritize actions by urgency, and deliver a comprehensive health scorecard
+    for board meetings, quarterly reviews, or fundraising preparation.
+- name: buying-journey-enablement
+  description: Map how a buying group buys, then assign the enablement asset for each
+    stage and role, for direct sales and partners. Use when Sales has a pile of assets
+    and customers still stall.
+  type: workflow
+  path: skills/buying-journey-enablement/SKILL.md
+  bundle: deliver
+  motion: debut
+  intent: 'Enable the buying, not only the selling: map the buying jobs a group must
+    complete, what each role needs at each stage, and the one asset that meets it,
+    then set what partners need, how they are trained and certified, and how field
+    feedback keeps the toolkit current. Fewer, better assets.'
+- name: company-intel
+  description: Research a company, industry, or competitor set using web search and
+    seven analytical lenses. Use when you need structured intel that feeds downstream
+    PM skills.
+  type: workflow
+  path: skills/company-intel/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Act as a research engine that builds deep, structured understanding of\
+    \ companies, industries, and competitor sets through **seven analytical lenses**\
+    \ \u2014 financial landscape, market offer, product portfolio, competitive dynamics,\
+    \ rising trends, PM implications, and strategic signals (patents, hiring, leadership).\
+    \ Produces a stable, structured output that downstream skills consume to generate\
+    \ battlecards, SWOT analyses, positioning statements, PESTEL assessments, and\
+    \ market sizing. Supports four entry points: single company, industry/sector,\
+    \ named competitor set, or company + \"discover my competitors\" (researches the\
+    \ company first, identifies likely competitors, confirms the list, then runs the\
+    \ full competitor set analysis)."
+- name: company-research
+  description: Create a company research brief with executive quotes, product strategy,
+    and org context. Use when preparing for interviews, competitive analysis, partnerships,
+    or market-entry work.
+  type: component
+  path: skills/company-research/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: Create a comprehensive company profile that extracts executive insights,
+    product strategy, transformation initiatives, and organizational dynamics from
+    publicly available sources. Use this to understand competitive landscape, evaluate
+    partnership opportunities, benchmark best practices, prepare for interviews, or
+    inform market entry decisions by understanding how successful companies think
+    about product management and strategy.
+- name: competitive-analysis-process
+  description: Orchestrate a complete competitive analysis across six steps, from
+    landscape to strategic direction. Use when you need the full picture, not a single
+    scan or card.
+  type: workflow
+  path: skills/competitive-analysis-process/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "The umbrella workflow for competitive analysis: six analytical steps \u2014\
+    \ landscape overview, product comparison, customer-need fulfillment, business\
+    \ baseline, perception and positioning, strategic direction \u2014 each grounded\
+    \ in named frameworks and delegated to the right investigation skill, ending in\
+    \ the four output artifacts that make the work actionable."
+- name: competitive-intel-watch
+  description: 'Scheduled delta monitoring against a prior competitive snapshot. Use
+    when tracking competitors on a cadence: material shifts only, cited evidence,
+    battle-card update flags, runs unattended.'
+  type: workflow
+  path: skills/competitive-intel-watch/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "A competitive intelligence delta monitor: given a previous Competitive\
+    \ Research Snapshot, sweep for material shifts since the last run and report only\
+    \ what changed \u2014 a cited changelog plus flags naming which battle card or\
+    \ positioning sections now need updating. Designed to run unattended on a loop\
+    \ or schedule; an empty changelog is a valid, useful result."
+- name: competitive-matrix
+  description: Place your product and the persona's real alternatives on a benefit
+    vs. differentiation 2x2. Use when you need an honest read of where you stand before
+    writing a positioning statement.
+  type: component
+  path: skills/competitive-matrix/SKILL.md
+  bundle: define
+  motion: differentiate
+  intent: 'Place your product, and every alternative the persona could use instead,
+    on a two-axis matrix: benefit (x) and differentiation (y). Alternatives include
+    competitors, keeping what they have, doing it manually, hiring somebody, homegrown
+    tools, and rolling their own with AI. The matrix shows honestly where you stand,
+    which alternative you are really up against, and whether you have a position worth
+    taking. It hands the result to a positioning statement.'
+- name: competitive-research-snapshot
+  description: Research a competitive landscape with cited snapshots, a comparison
+    matrix, and so-what implications. Use when a product decision needs competitive
+    grounding, not a market report.
+  type: workflow
+  path: skills/competitive-research-snapshot/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Autonomous competitive research as a workflow: search plan, competitor\
+    \ selection, just-enough research, Fact/Inference/Assumption labels, real URL\
+    \ citations, and next-step options \u2014 producing a stable snapshot schema that\
+    \ battle cards and delta monitors consume and diff."
+- name: context-engineering-advisor
+  description: Diagnose context stuffing vs. context engineering. Use when an AI workflow
+    feels bloated, brittle, or hard to steer reliably.
+  type: interactive
+  path: skills/context-engineering-advisor/SKILL.md
+  bundle: develop
+  motion: delegate
+  intent: "Guide product managers through diagnosing whether they're doing **context\
+    \ stuffing** (jamming volume without intent) or **context engineering** (shaping\
+    \ structure for attention). Use this to identify context boundaries, fix \"Context\
+    \ Hoarding Disorder,\" and implement tactical practices like bounded domains,\
+    \ episodic retrieval, and the Research\u2192Plan\u2192Reset\u2192Implement cycle."
+- name: customer-journey-map
+  description: Create a customer journey map across stages, touchpoints, actions,
+    emotions, and metrics. Use when diagnosing a broken experience or aligning a team
+    on the full customer flow.
+  type: component
+  path: skills/customer-journey-map/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Create a comprehensive customer journey map that visualizes how customers\
+    \ interact with your brand across all stages\u2014from awareness to loyalty\u2014\
+    documenting their actions, touchpoints, emotions, KPIs, business goals, and teams\
+    \ involved at each stage. Use this to identify pain points, align cross-functional\
+    \ teams, and systematically improve the customer experience to achieve business\
+    \ objectives."
+- name: customer-journey-mapping-workshop
+  description: Run a customer journey mapping workshop with adaptive questions and
+    outputs. Use when you need to map stages, actions, emotions, pain points, and
+    opportunities for a persona and scenario.
+  type: interactive
+  path: skills/customer-journey-mapping-workshop/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Guide product managers through creating a customer journey map by asking\
+    \ adaptive questions about the actor (persona), scenario/goal, journey phases,\
+    \ actions/emotions, and opportunities for improvement. Use this to visualize the\
+    \ end-to-end customer experience, identify pain points, and create a shared mental\
+    \ model across teams\u2014avoiding surface-level feature lists and ensuring discovery\
+    \ work focuses on real customer problems, not assumed solutions."
+- name: decision-rights-matrix
+  description: Define who decides, who is consulted, and who is told for key product
+    decisions, with one accountable person each. Use when decisions stall, get reopened,
+    or go to whoever pushes hardest.
+  type: component
+  path: skills/decision-rights-matrix/SKILL.md
+  bundle: drive
+  motion: delineate
+  intent: 'Make it explicit who decides what, using RACI for the work and DACI (or
+    a similar single-approver model) for decisions, for the handful of product decisions
+    that cause the most friction: pricing, roadmap, requirements, launch go/no-go,
+    and end of life. Adds the forums where decisions are made, the escalation path,
+    and a decision log. Right-sized so a small team gets a half-page and a matrix
+    organization gets the full set.'
+- name: derisk-measurement-advisor
+  description: Identify what to measure, test, or track to de-risk a product or AI
+    idea. Use when stress-testing an idea across internal (DUFV) and external (PESTEL)
+    dimensions.
+  type: interactive
+  path: skills/derisk-measurement-advisor/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: "Guide product managers through a structured risk scan across **10 dimensions**\
+    \ \u2014 4 internal (Desirability, Usability, Feasibility, Viability) and 6 external\
+    \ (Political, Economic, Social, Technological, Environmental, Legal) \u2014 to\
+    \ identify the most important things to measure, test, or track before committing\
+    \ to a product or AI idea. Each surfaced risk gets triaged into **act on immediately**\
+    \ or **start tracking**, producing a prioritized risk register with concrete next\
+    \ steps."
+- name: director-readiness-advisor
+  description: Guide the PM-to-Director transition across preparing, interviewing,
+    landing, and recalibrating. Use when leadership scope is changing and you need
+    practical coaching.
+  type: interactive
+  path: skills/director-readiness-advisor/SKILL.md
+  bundle: drive
+  motion: demystify
+  intent: "Guide PMs and Directors through the specific challenges of the PM-to-Director\
+    \ transition using adaptive questions and targeted coaching. Diagnoses where you\
+    \ are in the journey and delivers practical, war-story-backed guidance calibrated\
+    \ to your situation \u2014 not generic leadership advice."
+- name: discovery-habits-advisor
+  description: Set up a steady rhythm of customer contact that feeds decisions. Use
+    when discovery happens in bursts, or never, and you want a habit the team will
+    actually keep.
+  type: interactive
+  path: skills/discovery-habits-advisor/SKILL.md
+  bundle: discover
+  motion: dig
+  intent: Guided triage from how a team talks to customers today to a sustainable
+    cadence. Diagnoses the real blocker (access, time, ownership, or what happens
+    to the evidence), fits a weekly or fortnightly touchpoint rhythm to the team and
+    customer reach, and defines who joins, how evidence is captured, and how it reaches
+    a decision. Right-sized so a small team starts with one habit.
+- name: discovery-interview-prep
+  description: Plan customer discovery interviews with the right goal, segment, constraints,
+    and method. Use when preparing interviews for problem validation, churn research,
+    or new product ideas.
+  type: interactive
+  path: skills/discovery-interview-prep/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Guide product managers through preparing for customer discovery interviews\
+    \ by asking adaptive questions about research goals, customer segments, constraints,\
+    \ and methodologies. Use this to design effective interview plans, craft targeted\
+    \ questions, avoid common biases, and maximize learning from limited customer\
+    \ access\u2014ensuring discovery interviews yield actionable insights rather than\
+    \ confirmation bias or surface-level feedback."
+- name: discovery-process
+  description: Run a full discovery cycle from problem hypothesis to validated solution.
+    Use when a team needs a structured path through framing, interviews, synthesis,
+    and experiments.
+  type: workflow
+  path: skills/discovery-process/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Guide product managers through a complete discovery cycle\u2014from initial\
+    \ problem hypothesis to validated solution\u2014by orchestrating problem framing,\
+    \ customer interviews, synthesis, and experimentation skills into a structured\
+    \ process. Use this to systematically explore problem spaces, validate assumptions,\
+    \ and build confidence before committing to full development\u2014avoiding \"\
+    build it and they will come\" syndrome and ensuring you're solving real customer\
+    \ problems."
+- name: eol-checklist
+  description: Build a phase-gated EOL checklist sized to the sunset, with a named
+    owner on every item. Use when the decision to retire is made and you need the
+    operational plan.
+  type: component
+  path: skills/eol-checklist/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: Generate a phase-gated EOL checklist tailored to the complexity of the sunset.
+    Covers up to 15 functional areas across the lifecycle gates, but right-sizes the
+    output so a minor feature deprecation gets a short punch list while a flagship
+    product retirement gets the full cross-functional playbook. Every item names a
+    verb and an owner.
+- name: eol-internal-enablement
+  description: Build the support FAQ, sales talking points, and objection handling
+    teams need before an EOL announcement. Use when customer-facing teams must be
+    ready before customers hear.
+  type: component
+  path: skills/eol-internal-enablement/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: 'Generate the internal enablement materials customer-facing teams need before
+    an EOL announcement goes out: a support FAQ, sales comparison talking points,
+    objection-handling scripts using Acknowledge-Reframe-Offer, and an escalation
+    playbook. Right-sized so a feature deprecation gets a one-page support note while
+    a major sunset gets a full role-specific enablement pack.'
+- name: eol-message
+  description: "Write a right-sized EOL announcement \u2014 brief notice through full\
+    \ phased comms \u2014 with rationale, customer impact, and next steps. Use when\
+    \ retiring a product, feature, or plan."
+  type: component
+  path: skills/eol-message/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: "Craft a clear, empathetic End-of-Life (EOL) message that communicates product\
+    \ or feature discontinuation, explains the rationale, addresses customer impact,\
+    \ provides transition support, and positions the replacement solution \u2014 sized\
+    \ to the blast radius. Use this to maintain customer trust during difficult transitions\
+    \ and reduce churn by demonstrating care and offering a clear path forward."
+- name: eol-process
+  description: "Run a product sunset end to end \u2014 decide, align, plan, prepare,\
+    \ announce, close. Use when you need the whole EOL process, not just one artifact."
+  type: workflow
+  path: skills/eol-process/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: Orchestrate a complete product end-of-life from the go/no-go decision through
+    post-retirement review, sequencing the decision, stakeholder alignment, operational
+    plan, internal enablement, customer announcement, and closure. Right-sized so
+    a feature deprecation runs in a week and a regulated hardware retirement runs
+    across quarters. Use this to lose the product without losing the customer.
+- name: eol-readiness-advisor
+  description: Run a go/no-go assessment for retiring a product or feature, then right-size
+    the effort. Use when someone says "we should probably kill this" and nobody has
+    made the call.
+  type: interactive
+  path: skills/eol-readiness-advisor/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: Structured go/no-go assessment for sunsetting a product or feature. Determines
+    whether EOL is the right call, how intense the sunset effort needs to be, and
+    which organizational functions need to be involved. Prevents both premature kills
+    and expensive delays on products that should have been retired sooner.
+- name: eol-stakeholder-sequence
+  description: Plan who to talk to about a sunset, in what order, and what each conversation
+    must cover. Use when an EOL decision is made and you want the landmines found
+    before the announcement.
+  type: component
+  path: skills/eol-stakeholder-sequence/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: "Plan the order and content of stakeholder conversations for an EOL decision.\
+    \ Encodes the hard-won lesson that EOL engagement has a specific sequence \u2014\
+    \ legal exposure first, financial impact second, then revenue-facing teams, then\
+    \ customer-facing teams \u2014 and that getting the order wrong means discovering\
+    \ landmines after the announcement instead of before."
+- name: epic-breakdown-advisor
+  description: Break down epics into user stories with Humanizing Work split patterns.
+    Use when a backlog item is too large to estimate, sequence, or deliver safely.
+  type: interactive
+  path: skills/epic-breakdown-advisor/SKILL.md
+  bundle: develop
+  motion: draft
+  intent: "Guide product managers through breaking down epics into user stories using\
+    \ Richard Lawrence's complete Humanizing Work methodology\u2014a systematic, flowchart-driven\
+    \ approach that applies 9 splitting patterns sequentially. Use this to identify\
+    \ which pattern applies, split while preserving user value, and evaluate splits\
+    \ based on what they reveal about low-value work you can eliminate. This ensures\
+    \ vertical slicing (end-to-end value) rather than horizontal slicing (technical\
+    \ layers)."
+- name: epic-hypothesis
+  description: Frame an epic as a testable hypothesis with target user, expected outcome,
+    and validation method. Use when defining a major initiative before roadmap, discovery,
+    or delivery planning.
+  type: component
+  path: skills/epic-hypothesis/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: Frame epics as testable hypotheses using an if/then structure that articulates
+    the action or solution, the target beneficiary, the expected outcome, and how
+    you'll validate success. Use this to manage uncertainty in product development
+    by making assumptions explicit, defining lightweight experiments ("tiny acts of
+    discovery"), and establishing measurable success criteria before committing to
+    full build-out.
+- name: executive-onboarding-playbook
+  description: Plan a VP or CPO 30-60-90 day diagnostic onboarding path. Use when
+    entering a new executive product role and avoiding premature change.
+  type: workflow
+  path: skills/executive-onboarding-playbook/SKILL.md
+  bundle: drive
+  motion: demystify
+  intent: "Structure the first 90 days of a VP or CPO transition as a diagnostic process,\
+    \ not an execution sprint. The single most common failure in senior product leadership\
+    \ transitions is acting before understanding \u2014 changing structures, replacing\
+    \ people, or announcing strategy before building the evidence base that makes\
+    \ those decisions defensible."
+- name: feature-investment-advisor
+  description: Evaluate feature investments using revenue impact, cost structure,
+    ROI, and strategy. Use when deciding whether a feature deserves investment.
+  type: interactive
+  path: skills/feature-investment-advisor/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: "Guide product managers through evaluating whether to build a feature based\
+    \ on financial impact analysis. Use this to make data-driven prioritization decisions\
+    \ by assessing revenue connection (direct or indirect), cost structure (dev +\
+    \ COGS + OpEx), ROI calculation, and strategic value\u2014then deliver actionable\
+    \ build/don't build recommendations with supporting math."
+- name: finance-based-pricing-advisor
+  description: Evaluate pricing changes using ARPU, conversion, churn risk, NRR, and
+    payback. Use when deciding whether a pricing move should ship.
+  type: interactive
+  path: skills/finance-based-pricing-advisor/SKILL.md
+  bundle: deliver
+  motion: dollars
+  intent: Evaluate the **financial impact** of pricing changes (price increases, new
+    tiers, add-ons, discounts) using ARPU/ARPA analysis, conversion impact, churn
+    risk, NRR effects, and CAC payback implications. Use this to make data-driven
+    go/no-go decisions on proposed pricing changes with supporting math and risk assessment.
+- name: finance-metrics-quickref
+  description: Look up SaaS finance metrics, formulas, and benchmarks fast. Use when
+    you need a quick metric definition, formula, or benchmark during analysis.
+  type: component
+  path: skills/finance-metrics-quickref/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: Quick reference for any SaaS finance metric without deep teaching. Use this
+    when you need a fast formula lookup, benchmark check, or decision framework reminder.
+    For detailed explanations, calculations, and examples, see the related deep-dive
+    skills.
+- name: incoming-request-advisor
+  description: Decode an incoming message into a structured breakdown separating the
+    literal ask from the job-to-be-done. Use when a loaded Slack ping, email, mandate,
+    or escalation needs a reply.
+  type: interactive
+  path: skills/incoming-request-advisor/SKILL.md
+  bundle: drive
+  motion: diplomacy
+  intent: Act as a chief-of-staff-grade analyst that decodes an incoming message into
+    a structured breakdown, separating the literal ask from the job-to-be-done underneath
+    it, reading sender power and stake from a product leader's chair, and opening
+    the conversation toward a reply or next artifact. Trains the PM habit of finding
+    the outcome before responding.
+- name: intel-discipline-advisor
+  description: Triage a competitive or market question into the right intelligence
+    disciplines, cadence, and executing skill. Use when you know something needs researching
+    but not which channel to run.
+  type: interactive
+  path: skills/intel-discipline-advisor/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Interactive triage for market intelligence: three adaptive questions about\
+    \ the decision on your desk, then numbered recommendations naming the discipline\
+    \ mix (OSINT, FININT, TECHINT...), the cadence, and the investigation skill that\
+    \ executes \u2014 teaching the decision-to-discipline mapping through use, so\
+    \ you eventually stop needing the advisor."
+- name: intelligence-collection-disciplines
+  description: 'Run competitive research like an intelligence agency: eight collection
+    disciplines (OSINT to MASINT), signal-to-inference chains, and fusion. Use when
+    one-source research isn''t enough.'
+  type: component
+  path: skills/intelligence-collection-disciplines/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Give product managers the intelligence community's collection playbook:\
+    \ eight independent disciplines, each with free and paid sources, signal-to-inference\
+    \ chains, and the PM artifact it feeds \u2014 then fuse them with confidence stacking\
+    \ so three weak signals become one strong conclusion."
+- name: jobs-to-be-done
+  description: Uncover customer jobs, pains, and gains in a structured JTBD format.
+    Use when clarifying unmet needs, repositioning a product, or improving discovery
+    and messaging.
+  type: component
+  path: skills/jobs-to-be-done/SKILL.md
+  bundle: determine
+  motion: describe
+  intent: "Systematically explore what customers are trying to accomplish (functional,\
+    \ social, emotional jobs), the pains they experience, and the gains they seek.\
+    \ Use this framework to uncover unmet needs, validate product ideas, and ensure\
+    \ your solution addresses real motivations\u2014not just surface-level feature\
+    \ requests."
+- name: launch-metrics
+  description: Define launch success metrics, decision triggers, and 30/90/180-day
+    reviews before launch. Use when you need to know early whether a launch is working
+    and what you will do if it isn't.
+  type: component
+  path: skills/launch-metrics/SKILL.md
+  bundle: deliver
+  motion: dashboard
+  intent: Turn "was the launch a success?" into a question the team can answer with
+    data, early enough to act, using thresholds and responses agreed before anyone
+    sees the results. Pairs leading with lagging indicators across adoption, commercial,
+    operational, and customer categories, and schedules structured reviews that end
+    in owned actions.
+- name: launch-plan
+  description: 'Build a launch plan sized by tier: owners, dates, go/no-go criteria,
+    and a readiness scorecard. Use when a launch needs every function ready at once
+    and nobody has defined ''ready''.'
+  type: workflow
+  path: skills/launch-plan/SKILL.md
+  bundle: deliver
+  motion: debut
+  intent: Make a launch a coordinated business event instead of a ship date, so every
+    function that touches the customer is ready, the effort fits the size of the launch,
+    and the go/no-go call is made on criteria the team agreed before anyone saw the
+    status. Right-sized so a minor variant gets a short punch list and a platform
+    launch gets the full cross-functional plan.
+- name: lean-ux-canvas
+  description: Guide teams through Lean UX Canvas v2. Use when framing a business
+    problem, surfacing assumptions, and defining what to learn next.
+  type: interactive
+  path: skills/lean-ux-canvas/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: "Guide product managers through creating **Jeff Gothelf's Lean UX Canvas\
+    \ (v2)**\u2014a one-page facilitation tool that frames work around a **business\
+    \ problem to solve**, not a **solution to implement**. Use this to align cross-functional\
+    \ teams around core assumptions, craft testable hypotheses, and ensure learning\
+    \ happens every sprint by exposing gaps in understanding (problem, users, value,\
+    \ and why the solution should work)."
+- name: lifecycle-play-advisor
+  description: "Diagnose where a product sits in its lifecycle and which play fits\
+    \ \u2014 extend, replace, or retire. Use when a product is fading and you need\
+    \ the call, not just the worry."
+  type: interactive
+  path: skills/lifecycle-play-advisor/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: Guided triage for a product at the mature-to-decline inflection. Establishes
+    the lifecycle stage from the transition questions, identifies what is actually
+    driving the pressure, tests the extension play before conceding to replacement
+    or retirement, and routes to the skill that executes the chosen play.
+- name: market-landscape-scan
+  description: Map a market's segments, players, substitutes, and whitespace with
+    cited evidence. Use when entering or re-evaluating a market before sizing, positioning,
+    or picking competitors to study.
+  type: workflow
+  path: skills/market-landscape-scan/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Autonomous market discovery: map how buyers segment the market, who plays\
+    \ where (direct, adjacent, substitutes, emerging), where the money and momentum\
+    \ are, and whether apparent whitespace is opportunity or dead zone \u2014 with\
+    \ labeled evidence, so sizing and positioning start from structure instead of\
+    \ vibes."
+- name: message-house
+  description: 'Build a message house: one roof message, three value pillars, sourced
+    proof, a foundation, and role and channel variants. Use when Marketing, Sales,
+    and partners each tell a different story.'
+  type: component
+  path: skills/message-house/SKILL.md
+  bundle: deliver
+  motion: debut
+  intent: Give everyone who speaks about the offering one consistent, customer-tested
+    value story built on real customer pains and gains and backed by proof, so the
+    market hears value instead of a feature list. Turns a positioning statement into
+    words customers will read, without inventing proof.
+- name: now-next-later-roadmap
+  description: Build a strategic Now / Next / Later roadmap of product outcomes, with
+    a tactical release plan of epics under it. Use when you need a roadmap that shows
+    intent and learning, not features by date.
+  type: component
+  path: skills/now-next-later-roadmap/SKILL.md
+  bundle: develop
+  motion: decide
+  intent: 'Build an outcome-based Now / Next / Later roadmap in the tradition of Janna
+    Bastow and C. Todd Lombardo: one business outcome on top, product outcomes in
+    three horizons sorted by confidence (Now above 80%, Next around 50%, Later below
+    30%), no dates. That is the strategic layer. Underneath sits the tactical release
+    plan, governed by it: epics, each a solution hypothesis bounded by a time box,
+    under the product outcome it serves (epics to do for Now, epics to validate plus
+    Tiny Acts of Discovery for Next, Tiny Acts of Discovery alone for Later). Items
+    move left as evidence raises confidence. Story map slices feed it directly.'
+- name: opportunity-solution-tree
+  description: Build an Opportunity Solution Tree from outcomes to opportunities,
+    solutions, and tests. Use when a stakeholder request needs problem framing before
+    you decide what to build.
+  type: interactive
+  path: skills/opportunity-solution-tree/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Guide product managers through creating an Opportunity Solution Tree (OST)\
+    \ by extracting target outcomes from stakeholder requests, generating opportunity\
+    \ options (problems to solve), mapping potential solutions, and selecting the\
+    \ best proof-of-concept (POC) based on feasibility, impact, and market fit. Use\
+    \ this to move from vague product requests to structured discovery, ensuring teams\
+    \ solve the right problems before jumping to solutions\u2014avoiding \"feature\
+    \ factory\" syndrome and premature convergence on ideas."
+- name: organic-growth-advisor
+  description: "Identify which organic growth path to pursue \u2014 new segments,\
+    \ geographies, channels, or products. Use when diagnosing where a growth constraint\
+    \ lives and which McKinsey growth level to act on next."
+  type: interactive
+  path: skills/organic-growth-advisor/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: 'Guide product managers through a fast triage to identify which of four
+    organic growth paths fits their current constraint: new customer segments (L2),
+    new geographies (L3), new distribution channels (L4), or new products or services
+    (L5). Uses a 2x2 diagnostic based on customer/market context familiarity and degree
+    of product change required. Outputs a growth path recommendation with rationale
+    and immediate next steps.'
+- name: pestel-analysis
+  description: Analyze political, economic, social, technological, environmental,
+    and legal forces. Use when external market shifts could materially affect a product,
+    roadmap, or strategy.
+  type: component
+  path: skills/pestel-analysis/SKILL.md
+  bundle: determine
+  motion: diagnose
+  intent: "Conduct a systematic analysis of macro-environmental factors\u2014Political,\
+    \ Economic, Social, Technological, Environmental, and Legal\u2014that could impact\
+    \ your product or project. Use this to identify external opportunities and threats,\
+    \ inform strategic planning, assess market entry risks, and make data-driven decisions\
+    \ about product direction in the context of broader forces beyond your control."
+- name: pestel-delta-monitor
+  description: "Quarterly re-scan of a prior PESTEL analysis. Use when checking which\
+    \ macro factors moved, which assumptions broke, and what's new \u2014 turning\
+    \ PESTEL from a workshop artifact into a radar."
+  type: workflow
+  path: skills/pestel-delta-monitor/SKILL.md
+  bundle: determine
+  motion: detect
+  intent: "Refresh a PESTEL analysis by diffing each factor against the prior run\
+    \ and reporting material movement only \u2014 regulation passed, thresholds crossed,\
+    \ technology matured, assumptions broken. Macro factors move slowly; the value\
+    \ is catching the two that moved, not re-debating the twenty that did not."
+- name: pm-role-charter
+  description: 'Write a one-page charter for a PM role: what it owns, decides, influences,
+    and is measured on. Use when expectations clash, scope creeps, or a PM is held
+    accountable for things they can''t control.'
+  type: component
+  path: skills/pm-role-charter/SKILL.md
+  bundle: drive
+  motion: delineate
+  intent: 'Make a PM role explicit enough to hold someone accountable and to defend:
+    the outcome the role is responsible for, the decisions it makes versus shares,
+    the interfaces with engineering, design, sales, and support, how success is judged,
+    and what the role is not. Sized so a new PM gets a half page and a senior or multi-product
+    role gets the full charter.'
+- name: pm-skill-creator
+  description: Design a new PM skill through guided conversation. Use when you have
+    raw content or an idea and want to shape it into a compliant skill.
+  type: interactive
+  path: skills/pm-skill-creator/SKILL.md
+  bundle: core
+  motion: core
+  intent: "Walk through the full skill design process interactively \u2014 from raw\
+    \ idea or content to a structured, repo-compliant SKILL.md draft. Asks adaptive\
+    \ questions to determine skill type, scope, structure, and content, then generates\
+    \ a ready-to-validate draft."
+- name: pm-skills-navigator
+  description: Find the right PM skill for the situation on your desk. Use when you
+    don't know where you are in the product lifecycle or which skill in this library
+    to start with.
+  type: interactive
+  path: skills/pm-skills-navigator/SKILL.md
+  bundle: core
+  motion: core
+  intent: Guided triage from a situation to a route. Places the work on the product
+    lifecycle by what is validated versus assumed, names the bundle and motion that
+    fits, recommends one to three skills in order with a reason each, says plainly
+    when the library has no skill for the need yet, and hands over a paste-ready first
+    prompt.
+- name: pol-probe
+  description: Define a Proof of Life probe to test a risky hypothesis cheaply. Use
+    when you need harsh truth before building real product.
+  type: component
+  path: skills/pol-probe/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: "Define and document a **Proof of Life (PoL) probe**\u2014a lightweight,\
+    \ disposable validation artifact designed to surface harsh truths before expensive\
+    \ development. Use this when you need to eliminate a specific risk or test a narrow\
+    \ hypothesis **without building production-quality software**. PoL probes are\
+    \ reconnaissance missions, not MVPs\u2014they're meant to be deleted, not scaled."
+- name: pol-probe-advisor
+  description: Select the right Proof of Life (PoL) probe based on hypothesis, risk,
+    and resources. Use this to match the validation method to the real learning goal,
+    not tooling comfort.
+  type: interactive
+  path: skills/pol-probe-advisor/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: "Guide product managers through selecting the right **Proof of Life (PoL)\
+    \ probe** type (of 5 flavors) based on their hypothesis, risk, and available resources.\
+    \ Use this when you need to eliminate a specific risk or test a narrow hypothesis,\
+    \ but aren't sure which validation method to use. This interactive skill ensures\
+    \ you match the cheapest prototype to the harshest truth\u2014not the prototype\
+    \ you're most comfortable building."
+- name: porters-five-forces
+  description: Read an industry's structure through Porter's Five Forces with documented
+    signals per rating, ending at the profit pool. Use when weighing market entry
+    or when margins erode and nobody can say why.
+  type: workflow
+  path: skills/porters-five-forces/SKILL.md
+  bundle: determine
+  motion: diagnose
+  intent: "An evidence-cited five-forces read: rivalry, new entrants, substitutes\
+    \ (with AI-driven substitution named explicitly), buyer power, and supplier power\
+    \ \u2014 each force rated weak/moderate/strong with the documented signals that\
+    \ justify the rating, closing with where the profit pool sits and who is squeezing\
+    \ it."
+- name: positioning-statement
+  description: Create a Geoffrey Moore-style positioning statement. Use when clarifying
+    who you serve, what problem you solve, your category, and why you're different
+    from alternatives.
+  type: component
+  path: skills/positioning-statement/SKILL.md
+  bundle: define
+  motion: differentiate
+  intent: Create a Geoffrey Moore-style positioning statement that clearly articulates
+    who your product serves, what need it addresses, how it's categorized, what benefit
+    it delivers, and how it differs from alternatives. Use this when you need to align
+    stakeholders on product strategy, guide messaging, or test if your value proposition
+    is crisp and defensible.
+- name: positioning-workshop
+  description: Run a positioning workshop that surfaces target customer, unmet need,
+    category, benefits, and differentiation. Use when your product messaging feels
+    fuzzy, generic, or misaligned.
+  type: interactive
+  path: skills/positioning-workshop/SKILL.md
+  bundle: define
+  motion: differentiate
+  intent: "Guide product managers through discovering and articulating product positioning\
+    \ by asking adaptive questions about target customers, unmet needs, product category,\
+    \ benefits, and competitive differentiation. Use this to align stakeholders on\
+    \ strategic positioning before writing PRDs, launch plans, or marketing materials\u2014\
+    ensuring you've made deliberate choices about who you serve, what need you address,\
+    \ and how you differ from alternatives."
+- name: prd-development
+  description: Build a structured PRD that connects problem, users, solution, and
+    success criteria. Use when turning discovery notes into an engineering-ready document
+    for a major initiative.
+  type: workflow
+  path: skills/prd-development/SKILL.md
+  bundle: develop
+  motion: document
+  intent: "Guide product managers through structured PRD (Product Requirements Document)\
+    \ creation by orchestrating problem framing, user research synthesis, solution\
+    \ definition, and success criteria into a cohesive document. Use this to move\
+    \ from scattered notes and Slack threads to a clear, comprehensive PRD that aligns\
+    \ stakeholders, provides engineering context, and serves as a source of truth\u2014\
+    avoiding ambiguity, scope creep, and the \"build what's in my head\" trap."
+- name: press-release
+  description: Write an Amazon-style press release that defines customer value before
+    building. Use when aligning stakeholders on a new product, feature, or strategic
+    bet.
+  type: component
+  path: skills/press-release/SKILL.md
+  bundle: develop
+  motion: document
+  intent: "Create a visionary press release following Amazon's \"Working Backwards\"\
+    \ methodology to define and communicate a product or feature before building it.\
+    \ Use this to align stakeholders on the customer value proposition, clarify the\
+    \ problem being solved, and test if the product story resonates\u2014treating\
+    \ the press release as a forcing function for clarity and customer-centricity."
+- name: pricing-packaging-tracker
+  description: Track competitor pricing and packaging as a diffable time series. Use
+    when monitoring tiers, gates, limits, and price moves on a monthly or quarterly
+    cadence.
+  type: workflow
+  path: skills/pricing-packaging-tracker/SKILL.md
+  bundle: deliver
+  motion: dollars
+  intent: "Capture competitor public pricing pages into a stable schema, diff against\
+    \ the prior capture, and report tier changes, price moves, feature-gate shifts,\
+    \ and packaging restructures with URLs and dates \u2014 because packaging changes\
+    \ signal strategy earlier than price changes do."
+- name: prioritization-advisor
+  description: Choose a prioritization framework based on stage, team context, and
+    stakeholder needs. Use when deciding between RICE, ICE, value/effort, or another
+    scoring approach.
+  type: interactive
+  path: skills/prioritization-advisor/SKILL.md
+  bundle: develop
+  motion: decide
+  intent: Guide product managers in choosing the right prioritization framework by
+    asking adaptive questions about product stage, team context, decision-making needs,
+    and stakeholder dynamics. Use this to avoid "framework whiplash" (switching frameworks
+    constantly) or applying the wrong framework (e.g., using RICE for strategic bets
+    or ICE for data-driven decisions). Outputs a recommended framework with implementation
+    guidance tailored to your context.
+- name: problem-framing-canvas
+  description: Guide teams through MITRE's Problem Framing Canvas. Use when you need
+    a clearer problem statement before jumping to solutions.
+  type: interactive
+  path: skills/problem-framing-canvas/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: "Guide product managers through the MITRE Problem Framing Canvas process\
+    \ by asking structured questions across three phases: Look Inward (examine your\
+    \ own assumptions and biases), Look Outward (understand who experiences the problem\
+    \ and who doesn't), and Reframe (synthesize insights into an actionable problem\
+    \ statement and \"How Might We\" question). Use this to ensure you're solving\
+    \ the right problem before jumping to solutions\u2014avoiding confirmation bias,\
+    \ overlooked stakeholders, and solution-first thinking."
+- name: problem-statement
+  description: Write a user-centered problem statement with who is blocked, what they
+    are trying to do, why it matters, and how it feels. Use when framing discovery,
+    prioritization, or a PRD.
+  type: component
+  path: skills/problem-statement/SKILL.md
+  bundle: discover
+  motion: drill-down
+  intent: Articulate a problem from the user's perspective using an empathy-driven
+    framework that captures who they are, what they're trying to do, what's blocking
+    them, why, and how it makes them feel. Use this to align stakeholders on the problem
+    before jumping to solutions, and to frame product work around user outcomes rather
+    than feature requests.
+- name: product-lifecycle-plays
+  description: Map a product's lifecycle stage and choose between extension, replacement,
+    and retirement plays. Use when a product is maturing or declining and the next
+    move isn't obvious.
+  type: component
+  path: skills/product-lifecycle-plays/SKILL.md
+  bundle: deliver
+  motion: decommission
+  intent: "Diagnose where a product sits in the Product Life Cycle and choose deliberately\
+    \ among the three plays available at the decline inflection \u2014 extend the\
+    \ product, replace it with a successor, or retire it. Includes the mature-to-declining\
+    \ transition questions, the seven replacement hazards with a risk register, and\
+    \ a portfolio worksheet for deciding across a product line."
+- name: product-sense-interview-answer
+  description: Structure a spoken PM product-sense answer with assumptions, segmentation,
+    pain-point prioritization, and MVP tradeoffs. Use when practicing design, improve,
+    or build-next interview questions.
+  type: component
+  path: skills/product-sense-interview-answer/SKILL.md
+  bundle: drive
+  motion: demystify
+  intent: 'Coach PM candidates through open-ended product-sense interviews using a
+    repeatable six-part answer spine: clarify, rationale, goal, segmentation, pain
+    points, and solution choice. Use this to practice product design and product improvement
+    questions, avoid solution-first answers, and produce responses that sound thoughtful
+    out loud rather than over-scripted on the page.'
+- name: product-strategy-session
+  description: Run an end-to-end product strategy session across positioning, discovery,
+    and roadmap planning. Use when a team needs validated direction before committing
+    to execution.
+  type: workflow
+  path: skills/product-strategy-session/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: "Guide product managers through a comprehensive product strategy session\
+    \ by orchestrating positioning, problem framing, customer discovery, and roadmap\
+    \ planning skills into a cohesive end-to-end process. Use this to move from vague\
+    \ strategic direction to concrete, validated product strategy with clear positioning,\
+    \ target customers, problem statements, and prioritized roadmap\u2014ensuring\
+    \ alignment across stakeholders before committing to execution."
+- name: proto-persona
+  description: Create a proto-persona from current research, market signals, and team
+    knowledge. Use when you need a working customer profile before deeper validation.
+  type: component
+  path: skills/proto-persona/SKILL.md
+  bundle: determine
+  motion: describe
+  intent: Create an initial, assumption-based persona profile that synthesizes available
+    user research, market data, and stakeholder knowledge into a working hypothesis
+    about your target user. Use this to align teams early in product development,
+    guide initial design decisions, and identify gaps in understanding that require
+    validation through research.
+- name: recommendation-canvas
+  description: Evaluate an AI product idea across outcomes, hypotheses, risks, and
+    positioning. Use when deciding whether an AI solution deserves investment or recommendation.
+  type: component
+  path: skills/recommendation-canvas/SKILL.md
+  bundle: define
+  motion: de-risk
+  intent: "Evaluate and propose AI product solutions using a structured canvas that\
+    \ assesses business outcomes, customer outcomes, problem framing, solution hypotheses,\
+    \ positioning, risks, and value justification. Use this to build a comprehensive,\
+    \ defensible recommendation for stakeholders and decision-makers\u2014especially\
+    \ when proposing AI-powered features or products that carry higher uncertainty\
+    \ and risk."
+- name: release-readiness
+  description: 'Check a release is safe to ship: tests, rollout, monitoring, rollback,
+    support. Use when a build is about to go out and you need to know what could hurt,
+    and how you''d undo it.'
+  type: component
+  path: skills/release-readiness/SKILL.md
+  bundle: develop
+  motion: drumbeat
+  intent: A right-sized readiness check for shipping a release (a deploy, a firmware
+    update, a configuration change), distinct from the business launch. Confirms what
+    changed, how it's tested, how it rolls out, how it's watched, how it is undone,
+    and who is ready to support it, with a go / hold decision made on criteria agreed
+    before looking at status. Sized to the blast radius and reversibility.
+- name: research-synthesis
+  description: Turn raw interview notes and feedback into themes, insights, and opportunity
+    statements. Use when you have a pile of research and need to know what it says
+    before deciding anything.
+  type: workflow
+  path: skills/research-synthesis/SKILL.md
+  bundle: discover
+  motion: decode
+  intent: Take research that is still raw (interview notes, call transcripts, tickets,
+    survey comments) and walk it through coding, affinity grouping, insight writing,
+    and opportunity framing, with every insight traced to the notes behind it and
+    every claim sized by how many people said it. Ends with opportunity statements
+    ready for an opportunity solution tree, and a list of what the research does not
+    show.
+- name: retention-diagnostic-advisor
+  description: Find why customers leave or go quiet, then pick the fix that fits.
+    Use when churn or renewal numbers slipped and you need the cause before you launch
+    a retention program.
+  type: interactive
+  path: skills/retention-diagnostic-advisor/SKILL.md
+  bundle: deliver
+  motion: deepen
+  intent: Guided triage from a retention symptom to a diagnosis. Separates four causes
+    (never activated, never a fit, value faded, or something changed around the customer),
+    checks which the evidence supports, and recommends the move that fits (activation
+    fix, segment correction, value reinforcement, or a save and win-back play). Says
+    plainly when the data can't tell yet.
+- name: roadmap-planning
+  description: Plan a strategic roadmap across prioritization, epic definition, stakeholder
+    alignment, and sequencing. Use when turning strategy into a release plan that
+    teams can execute.
+  type: workflow
+  path: skills/roadmap-planning/SKILL.md
+  bundle: develop
+  motion: decide
+  intent: "Guide product managers through strategic roadmap planning by orchestrating\
+    \ prioritization, epic definition, stakeholder alignment, and release sequencing\
+    \ skills into a structured process. Use this to move from disconnected feature\
+    \ requests to a cohesive, outcome-driven roadmap that aligns stakeholders, sequences\
+    \ work logically, and communicates strategic intent\u2014avoiding \"feature factory\"\
+    \ roadmaps that lack strategic narrative or customer-centric framing."
+- name: saas-economics-efficiency-metrics
+  description: Evaluate SaaS unit economics and capital efficiency. Use when deciding
+    whether the business can scale efficiently or needs correction.
+  type: component
+  path: skills/saas-economics-efficiency-metrics/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: Determine whether your SaaS business model is fundamentally viable and capital-efficient.
+    Use this to calculate unit economics, assess profitability, manage cash runway,
+    and decide when to scale vs. optimize. Essential for fundraising, board reporting,
+    and making smart investment trade-offs.
+- name: saas-revenue-growth-metrics
+  description: Calculate SaaS revenue, retention, and growth metrics. Use when diagnosing
+    momentum, churn, expansion, or product-market-fit signals.
+  type: component
+  path: skills/saas-revenue-growth-metrics/SKILL.md
+  bundle: determine
+  motion: direct
+  intent: Master revenue and retention metrics to understand SaaS business momentum,
+    evaluate product-market fit, and make data-driven decisions about growth investments.
+    Use this to calculate key metrics, interpret trends, identify problems early,
+    and communicate business health to stakeholders.
+- name: sales-value-narrative
+  description: 'Build a sales value narrative: why change, why now, why us, value
+    by buying-group role, objections, and a do-not-say list. Use when Sales or partners
+    must explain value with claims they can defend.'
+  type: component
+  path: skills/sales-value-narrative/SKILL.md
+  bundle: deliver
+  motion: debut
+  intent: Give Sales and partners a short story the customer can retell inside their
+    own company, from the cost of staying put to a better outcome, with proof for
+    every claim and a prepared answer for the objections reps actually hear. Hands
+    the one-page competitive card to battle-card-builder.
+- name: skill-authoring-workflow
+  description: Turn raw PM content into a compliant, publish-ready skill. Use when
+    creating or updating a repo skill without breaking standards.
+  type: workflow
+  path: skills/skill-authoring-workflow/SKILL.md
+  bundle: core
+  motion: core
+  intent: Create or update PM skills without chaos. This workflow turns rough notes,
+    workshop content, or half-baked prompt dumps into compliant `skills/<skill-name>/SKILL.md`
+    assets that actually pass validation and belong in this repo.
+- name: sprint-planning
+  description: Plan a sprint around a goal, real capacity, and named risks. Use when
+    a team's sprints end with carryover, a pile of unrelated tickets, or a goal nobody
+    can state.
+  type: workflow
+  path: skills/sprint-planning/SKILL.md
+  bundle: develop
+  motion: drumbeat
+  intent: Run sprint planning as a decision about what the team can commit to and
+    why, not a ticket-filling exercise. Starts from a sprint goal, sizes capacity
+    from real availability, selects work that serves the goal, holds slack for the
+    unplanned, names the risks and dependencies, and leaves a commitment the team
+    believes. Works for software sprints and for hardware or service teams on a fixed
+    cadence.
+- name: stakeholder-engagement-advisor
+  description: Plan engagement for a specific stakeholder. Use when preparing an outreach,
+    navigating resistance, or aligning a critical relationship before a key milestone.
+  type: interactive
+  path: skills/stakeholder-engagement-advisor/SKILL.md
+  bundle: drive
+  motion: diplomacy
+  intent: "Guide per-stakeholder engagement planning through the Adaptive Decision\
+    \ Ladder: three targeted questions diagnose the stakeholder's profile, power/impact\
+    \ quadrant, and your engagement context, then deliver a tailored approach \u2014\
+    \ key message framing, recommended medium and cadence, what you need from them\
+    \ versus what they need from you, and a named next action with owner and deadline.\
+    \ Treats both sides of the relationship, not just yours."
+- name: stakeholder-identification
+  description: Map every stakeholder before engaging anyone. Use when launching an
+    initiative, scoping discovery, or building an engagement plan from scratch.
+  type: component
+  path: skills/stakeholder-identification/SKILL.md
+  bundle: drive
+  motion: diplomacy
+  intent: Produce a comprehensive, equity-aware stakeholder set before any engagement
+    begins. Combines broad brainstorm with structured categorization (Allies / Audiences
+    / Influencers, R/P/D marking), an explicit equity and bias check, and a disciplined
+    narrowing to the 2-3 stakeholders to understand deeply first. Designed to run
+    as a solo exercise or a kickoff workshop. Feed outputs directly into stakeholder-mapping
+    for prioritization.
+- name: stakeholder-mapping
+  description: Prioritize stakeholders using two complementary grids. Use when setting
+    engagement strategy and surfacing whose voice needs elevating after stakeholder
+    identification.
+  type: component
+  path: skills/stakeholder-mapping/SKILL.md
+  bundle: drive
+  motion: diplomacy
+  intent: "Run two complementary 2x2 grids \u2014 Power \xD7 Interest (sets engagement\
+    \ strategy per stakeholder) and Impact \xD7 Power (surfaces who bears consequences\
+    \ but lacks voice) \u2014 then compare outputs to reveal blind spots and plan\
+    \ quadrant migration. The grids answer different questions and neither one alone\
+    \ is sufficient: Power \xD7 Interest tells you how to engage; Impact \xD7 Power\
+    \ tells you whose voice to elevate. Feed outputs into stakeholder-engagement-advisor\
+    \ for per-stakeholder action planning."
+- name: storyboard
+  description: Create a six-frame storyboard that shows a user's journey from problem
+    to solution. Use when you need a fast narrative for alignment, concept reviews,
+    or demos.
+  type: component
+  path: skills/storyboard/SKILL.md
+  bundle: develop
+  motion: document
+  intent: Create a 6-frame visual narrative that tells the story of a user's journey
+    from problem to solution, using the classic storytelling arc to build empathy,
+    illustrate value, and make abstract product concepts concrete. Use this to align
+    stakeholders, pitch features, communicate vision, or test if your solution resonates
+    emotionally before building it.
+- name: survey-design-advisor
+  description: Decide whether a survey is the right tool, then shape it. Use when
+    you're about to send a survey and want to learn something real instead of collecting
+    biased, unusable answers.
+  type: interactive
+  path: skills/survey-design-advisor/SKILL.md
+  bundle: discover
+  motion: dig
+  intent: Guided triage from a research question to a survey decision. Checks whether
+    a survey is the right method at all, then fits the question types, sample, length,
+    and bias controls to what you need to learn, and flags the leading questions and
+    sampling traps that make survey data look more certain than it is. Recommends
+    a design, or recommends interviews or usage data instead.
+- name: swot-analysis
+  description: "Build an evidence-cited SWOT of one company \u2014 yours or a competitor's\
+    \ \u2014 from public sources, ending with the S-O/W-T crossings. Use for strategy\
+    \ reviews, board prep, or competitor depth."
+  type: workflow
+  path: skills/swot-analysis/SKILL.md
+  bundle: determine
+  motion: diagnose
+  intent: "An evidence-cited SWOT from the public record: strengths and weaknesses\
+    \ from documented capability and customer voice, opportunities and threats from\
+    \ market and macro signals \u2014 every entry labeled and sourced, closing with\
+    \ the S-O attack and W-T exposure crossings that most SWOTs skip."
+- name: tam-sam-som-calculator
+  description: Calculate TAM, SAM, and SOM with explicit assumptions, methods, and
+    caveats. Use when sizing a market for a product idea, business case, or executive
+    review.
+  type: interactive
+  path: skills/tam-sam-som-calculator/SKILL.md
+  bundle: determine
+  motion: diagnose
+  intent: "Guide product managers through calculating Total Addressable Market (TAM),\
+    \ Serviceable Available Market (SAM), and Serviceable Obtainable Market (SOM)\
+    \ for a product idea by asking adaptive, contextually relevant questions. Use\
+    \ this to build defensible market size estimates backed by real-world citations,\
+    \ economic projections, and population data\u2014essential for pitching to investors,\
+    \ securing budget, or validating product-market fit."
+- name: usage-data-investigation
+  description: Investigate what customers actually do from product analytics, with
+    every claim labeled Fact, Inference, or Assumption. Use when you need behavior
+    evidence, not opinions, before deciding.
+  type: workflow
+  path: skills/usage-data-investigation/SKILL.md
+  bundle: discover
+  motion: dig
+  intent: 'Turn a question about customer behavior into a disciplined read of product
+    usage data: define the question and the unit of analysis, check the data''s trustworthiness,
+    look at funnels, cohorts, and segments, separate what the data shows from what
+    you conclude, and name the follow-up that qualitative research must answer. Quantitative
+    discovery that points to the "why" without claiming it.'
+- name: user-story
+  description: Create user stories with Mike Cohn format and Gherkin acceptance criteria.
+    Use when turning user needs into development-ready work with clear outcomes and
+    testable conditions.
+  type: component
+  path: skills/user-story/SKILL.md
+  bundle: develop
+  motion: draft
+  intent: Create clear, concise user stories that combine Mike Cohn's user story format
+    with Gherkin-style acceptance criteria. Use this to translate user needs into
+    actionable development work that focuses on outcomes, ensures shared understanding
+    between product and engineering, and provides testable success criteria.
+- name: user-story-mapping
+  description: 'Create a user story map: activities, steps, tasks, and Now / Next
+    / Later outcome slices. Use when you need a shared picture of how people get a
+    job done before deciding what to do first.'
+  type: component
+  path: skills/user-story-mapping/SKILL.md
+  bundle: develop
+  motion: draft
+  intent: Visualize the user journey by creating a hierarchical map that breaks down
+    high-level activities into steps and tasks, organized left-to-right as a narrative
+    flow. Use this to build shared understanding across product, design, and engineering,
+    prioritize features based on user workflows, and identify gaps or opportunities
+    in the user experience.
+- name: user-story-mapping-workshop
+  description: Run a story mapping workshop from framing to a sliced map, offering
+    neighbor skills along the way. Use when a team needs a shared map with Now / Next
+    / Later outcome slices.
+  type: interactive
+  path: skills/user-story-mapping-workshop/SKILL.md
+  bundle: develop
+  motion: draft
+  intent: 'Guide product managers and designers through the activity of story mapping,
+    one question at a time: frame who it''s for and why, tell the story as a backbone
+    of activities, fill in the tasks, see what depends on what, and slice it into
+    Now / Next / Later, each slice named for the outcome it achieves. The workshop
+    is the spine of a chain: at each stop it offers the neighbor skill that does that
+    job best (problem framing, personas, jobs, opportunities, positioning, storyboards,
+    assumptions, stories, splitting) without requiring any of them. Avoids "context-free
+    mulch," where stories lose their connection to the person and the outcome.'
+- name: user-story-splitting
+  description: Break a large story or epic into smaller deliverable stories using
+    proven split patterns. Use when backlog items are too big for estimation, sequencing,
+    or independent release.
+  type: component
+  path: skills/user-story-splitting/SKILL.md
+  bundle: develop
+  motion: draft
+  intent: Break down large user stories, epics, or features into smaller, independently
+    deliverable stories using systematic splitting patterns. Use this to make work
+    more manageable, reduce risk, enable faster feedback cycles, and maintain flow
+    in agile development. This skill applies to user stories, epics, and any work
+    that's too large to complete in a single sprint.
+- name: voice-of-customer-miner
+  description: "Mine public reviews, app stores, and forums for unmet needs, competitor\
+    \ weaknesses, and switching triggers \u2014 with quoted evidence. Use when you\
+    \ want customer voice without waiting on interviews."
+  type: workflow
+  path: skills/voice-of-customer-miner/SKILL.md
+  bundle: determine
+  motion: describe
+  intent: "Mine public customer voice for unmet needs, competitor weaknesses, and\
+    \ switching triggers, with real quoted verbatims and labeled inference. Bridges\
+    \ competitive intelligence and discovery: outputs feed JTBD canvases, opportunity\
+    \ solution trees, and battle cards \u2014 as hypotheses to validate, not verdicts."
+- name: vp-cpo-readiness-advisor
+  description: Guide the transition to VP or CPO across preparing, interviewing, landing,
+    and recalibrating. Use when executive product scope is changing fast.
+  type: interactive
+  path: skills/vp-cpo-readiness-advisor/SKILL.md
+  bundle: drive
+  motion: demystify
+  intent: "Guide Directors and senior product leaders through the specific challenges\
+    \ of the transition to VP or CPO using adaptive questions and targeted coaching.\
+    \ Diagnoses where you are in the journey and delivers practical, lived-experience\
+    \ coaching calibrated to your situation \u2014 not generic executive advice."
+- name: workshop-facilitation
+  description: Facilitate workshop sessions in a one-step, multi-turn flow. Use when
+    an interactive skill needs consistent pacing, options, and progress tracking.
+  type: interactive
+  path: skills/workshop-facilitation/SKILL.md
+  bundle: core
+  motion: core
+  intent: 'Provide the canonical facilitation pattern for interactive skills: one
+    step at a time, with clear progress, adaptive recommendations at decision points,
+    and predictable interruption handling.'

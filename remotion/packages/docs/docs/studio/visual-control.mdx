@@ -1,0 +1,19 @@
+---
+image: https://remotion.media/docs/generated/articles-docs-studio-visual-control.png
+title: visualControl()
+crumb: '@remotion/studio'
+---
+
+# ~~visualControl()~~<AvailableFrom v="4.0.292" />
+
+:::info Deprecated
+Starting in v4.0.550, `visualControl(key, value, schema?)` returns `value` unchanged in every environment and logs a warning on the first call. The Visual Controls section has been removed from the Studio.
+:::
+
+This feature was removed, never making it to stable. `visualControl` now simply passes through the value you give it.  
+Remove `visualControl()` calls from your code.  
+To make HTML or SVG elements editable in the preview, use [`Interactive`](/docs/interactive).
+
+## See also
+
+- [Source code for this function](https://github.com/remotion-dev/remotion/blob/main/packages/studio/src/api/visual-control.ts)

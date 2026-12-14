@@ -1,0 +1,83 @@
+---
+image: https://remotion.media/docs/generated/articles-docs-transitions-timings-springtiming.png
+crumb: '@remotion/transitions - Timings'
+title: 'springTiming()'
+---
+
+A timing function for [`<TransitionSeries>`](/docs/transitions/transitionseries) based on [`spring()`](/docs/spring).
+
+```tsx twoslash title="SlideTransition.tsx"
+// @filename: TransitionScenes.tsx
+export declare const BuildingScene: React.FC;
+export declare const LandscapeScene: React.FC;
+// @filename: SlideTransition.tsx
+// ---cut---
+import {BuildingScene, LandscapeScene} from './TransitionScenes';
+import {springTiming, TransitionSeries} from '@remotion/transitions';
+import {slide} from '@remotion/transitions/slide';
+
+const BasicTransition = () => {
+  return (
+    <TransitionSeries>
+      <TransitionSeries.Sequence durationInFrames={40}>
+        <BuildingScene />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition
+        presentation={slide()}
+        timing={springTiming({
+          config: {
+            damping: 200,
+          },
+          durationInFrames: 30,
+          durationRestThreshold: 0.001,
+        })}
+      />
+      <TransitionSeries.Sequence durationInFrames={60}>
+        <LandscapeScene />
+      </TransitionSeries.Sequence>
+    </TransitionSeries>
+  );
+};
+```
+
+## API
+
+An object with the following properties:
+
+### `config?`
+
+A spring `config`, see [`spring()`](/docs/spring).
+
+### `durationInFrames?`
+
+Stretch the timing curve of the animation to a fixed duration.
+
+### `durationRestThreshold?`
+
+At which point the animation is considered to be finished. Default: `0.005`.
+
+### `reverse?`<AvailableFrom v="4.0.144" />
+
+Reverse the timing curve.
+
+## Recommendation: Set a low duration rest threshold
+
+The default `durationRestThreshold` is `0.005` (same as `spring()`). This means that if the animation has progressed 99.5%, it is considered to be finished.  
+For a transition, this can lead to a slightly noticeable cutoff of the animation:
+
+<Demo type="slide-long-duration-rest" />
+
+To avoid this, set a low `durationRestThreshold`, we recommend `0.001`.
+
+Consider that this will also increase the duration of the animation.
+If you set a fixed `durationInFrames`, the animation will feel faster because a longer part of the spring has to fit into the same duration.
+
+## Compatibility
+
+<CompatibilityTable chrome firefox safari nodejs bun serverlessFunctions clientSideRendering serverSideRendering player studio />
+
+## See also
+
+- [Source code for this timing](https://github.com/remotion-dev/remotion/blob/main/packages/transitions/src/timings/spring-timing.ts)
+- [`linearTiming()`](/docs/transitions/timings/lineartiming)
+- [Timings](/docs/transitions/timings)
