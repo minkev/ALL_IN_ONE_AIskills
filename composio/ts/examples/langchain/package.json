@@ -1,0 +1,31 @@
+{
+  "name": "langchain-example",
+  "private": true,
+  "version": "0.1.21",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean": "git clean -xdf node_modules",
+    "typecheck": "tsc --noEmit -p ./tsconfig.json",
+    "start": "bun src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@composio/core": "workspace:*",
+    "@composio/langchain": "workspace:*",
+    "@langchain/core": "^1.5.3",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/openai": "^1.8.7",
+    "dotenv": "catalog:",
+    "langchain": "^1.6.11",
+    "openai": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  },
+  "type": "module"
+}

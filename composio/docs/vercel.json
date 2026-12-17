@@ -1,0 +1,5 @@
+{
+  "installCommand": "bun install",
+  "buildCommand": "sh scripts/vercel-build.sh",
+  "framework": "nextjs"
+}

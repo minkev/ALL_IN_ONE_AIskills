@@ -1,0 +1,44 @@
+{
+  "name": "@composio/json-schema-to-effect-schema",
+  "version": "0.1.2",
+  "description": "Eval-free JSON Schema validation exposed as Effect Schema.",
+  "main": "src/index.ts",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ComposioHQ/composio.git",
+    "directory": "ts/packages/json-schema-to-effect-schema"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "scripts": {
+    "clean": "git clean -xdf node_modules",
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck:src": "tsc --noEmit -p ./tsconfig.src.json",
+    "typecheck:test": "tsc --noEmit -p ./tsconfig.test.json",
+    "typecheck": "pnpm run typecheck:src && pnpm run typecheck:test",
+    "test:schema:coverage": "vitest run --coverage"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@composio/json-schema-to-zod": "workspace:*",
+    "@cfworker/json-schema": "^4.1.8",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}

@@ -1,0 +1,176 @@
+---
+title: Migrating from Experimental Tool Router
+description: Migrate from the experimental tool router to Composio sessions
+keywords: [upgrade, migrate, experimental, beta, tool router]
+legacy: true
+written: "January 2026"
+---
+
+
+This guide is for users who adopted the **experimental tool router** (`composio.experimental.tool_router`) during its beta period. The tool router has now graduated to a stable, first-class feature called **sessions** — with a simpler API, better auth handling, and full framework support.
+
+If you never used `composio.experimental.tool_router`, you can skip this guide and start with [Restrict tool access](/docs/sessions/tool-access).
+
+## The basics
+
+<Steps>
+<Step>
+<StepTitle>Upgrade composio package</StepTitle>
+
+Upgrade to the latest stable version:
+
+{/* code-example: no-api reason="installing SDK packages is a local package-manager operation" */}
+<Tabs groupId="language" items={['Python', 'TypeScript']} persist>
+<Tab value="Python">
+```bash
+pip install --upgrade composio
+```
+</Tab>
+<Tab value="TypeScript">
+<PackageInstall packages="@composio/core@latest" />
+</Tab>
+</Tabs>
+</Step>
+
+<Step>
+<StepTitle>Update session creation</StepTitle>
+
+Beta (before):
+
+{/* code-example: no-api reason="historical experimental SDK names are shown for migration; the stable session creation HTTP equivalent is in the next group" */}
+<Tabs groupId="language" items={['Python (previous)', 'TypeScript (previous)']} persist>
+<Tab value="Python (previous)">
+```python
+session = composio.experimental.tool_router.create_session(
+    user_id="user_123"
+)
+```
+</Tab>
+<Tab value="TypeScript (previous)">
+```typescript
+// @noErrors
+const session = await composio.experimental.toolRouter.createSession('user_123');
+```
+</Tab>
+</Tabs>
+
+Stable (after):
+
+<Tabs groupId="language" items={['Python', 'TypeScript', 'API']} persist>
+<Tab value="Python">
+<Tabs groupId="python-mode" items={['Async', 'Sync']} persist label="Python mode" className="python-mode">
+<Tab value="Async">
+```python
+import asyncio
+from composio import AsyncComposio
+
+
+async def main():
+    async with AsyncComposio() as composio:
+        session = await composio.create(user_id="user_123")
+
+
+asyncio.run(main())
+```
+</Tab>
+<Tab value="Sync">
+```python
+from composio import Composio
+
+composio = Composio()
+session = composio.create(user_id="user_123")
+```
+</Tab>
+</Tabs>
+</Tab>
+<Tab value="TypeScript">
+```typescript
+import { Composio } from '@composio/core';
+
+const composio = new Composio();
+const session = await composio.create('user_123');
+```
+</Tab>
+<Tab value="API">
+```bash
+# Stable (after)
+curl -X POST https://backend.composio.dev/api/v3.1/tool_router/session \
+  -H "x-api-key: $COMPOSIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"user_id": "user_123"}'
+```
+</Tab>
+</Tabs>
+</Step>
+
+<Step>
+<StepTitle>Moving users (optional)</StepTitle>
+
+If you have existing users on tool router and you don't want them to authenticate again:
+- Tool Router will auto-detect auth configs and connected accounts it created (from the beta version).
+- If you have custom auth configs (not created by Tool Router):
+    - Search for the Auth config for that connected account. See [Connected Accounts](/docs/auth-configuration/connected-accounts) to fetch existing accounts programmatically.
+    - While creating a session configure to use this Auth config.
+    - You need to repeat this for each toolkit you want to enable for that session.
+
+<Tabs groupId="language" items={['Python', 'TypeScript', 'API']} persist>
+<Tab value="Python">
+<Tabs groupId="python-mode" items={['Async', 'Sync']} persist label="Python mode" className="python-mode">
+<Tab value="Async">
+```python
+# Add inside the earlier async with block, before the client closes.
+session = await composio.create(
+    user_id="user_123",
+    auth_configs={
+        "github": "ac_your_github_config",
+        "slack": "ac_your_slack_config"
+    }
+)
+```
+</Tab>
+<Tab value="Sync">
+```python
+session = composio.create(
+    user_id="user_123",
+    auth_configs={
+        "github": "ac_your_github_config",
+        "slack": "ac_your_slack_config"
+    }
+)
+```
+</Tab>
+</Tabs>
+</Tab>
+<Tab value="TypeScript">
+```typescript
+import { Composio } from '@composio/core';
+const composio = new Composio({ apiKey: 'your_api_key' });
+// ---cut---
+const session = await composio.create('user_123',
+    {
+        authConfigs: {
+            github: "ac_your_github_config",
+            slack: "ac_your_slack_config",
+        },
+    }
+);
+```
+</Tab>
+<Tab value="API">
+```bash
+curl -X POST https://backend.composio.dev/api/v3.1/tool_router/session \
+  -H "x-api-key: $COMPOSIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user_123",
+    "auth_configs": {"github": "ac_your_github_config", "slack": "ac_your_slack_config"}
+  }'
+```
+</Tab>
+</Tabs>
+</Step>
+</Steps>
+
+## Next
+
+<Card icon={<Wrench />} title="Restrict tool access" href="/docs/sessions/tool-access" description="Restrict toolkits, set auth configs, and select connected accounts" />

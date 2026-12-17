@@ -1,0 +1,412 @@
+---
+title: Schema Modifiers
+description: Customize how tools appear to agents
+llmGuardrails: "direct-execution"
+legacy: true
+---
+
+
+<Callout type="info">
+If you're building an agent, we recommend using [sessions](/docs/sessions/tool-access) instead. See [Tools and toolkits](/docs/sessions#meta-tools) for how sessions handle tool discovery and execution automatically.
+</Callout>
+
+Schema modifiers are part of Composio SDK's powerful middleware capabilities that allow you to customize and extend the behavior of tools.
+
+Schema modifiers transform a tool's schema before the tool is seen by an agent.
+
+<Figure src="/images/schema-modifier.png" alt="Schema Modifier" />
+
+**Useful for:**
+- Modifying or rewriting the tool description to better fit your use case
+- Adding arguments to the tool (e.g., adding a `thought` argument to prompt the agent to explain reasoning)
+- Hiding arguments from the tool when they're irrelevant
+- Adding extra arguments for custom use cases
+- Adding default values to tool arguments
+
+<Callout>
+Below we modify the schema of `HACKERNEWS_GET_LATEST_POSTS` to make the `size` argument required and remove the `page` argument.
+</Callout>
+
+{/* code-example: no-api reason="Schema modifier rewrites tool schemas client-side in the SDK" */}
+<Tabs groupId="language" items={['Python', 'TypeScript']} persist>
+  <Tab value="Python">
+<Tabs groupId="python-mode" items={['Async', 'Sync']} persist label="Python mode" className="python-mode">
+<Tab value="Async">
+```python
+import asyncio
+from composio import AsyncComposio, schema_modifier
+from composio.types import Tool
+
+
+async def main():
+    async with AsyncComposio() as composio:
+        user_id = "your@email.com"
+
+        @schema_modifier(tools=["HACKERNEWS_GET_LATEST_POSTS"])
+        def modify_schema(
+            tool: str,
+            toolkit: str,
+            schema: Tool,
+        ) -> Tool:
+            _ = schema.input_parameters["properties"].pop("page", None)
+            schema.input_parameters["required"] = ["size"]
+            return schema
+
+        tools = await composio.tools.get(
+            user_id=user_id,
+            tools=["HACKERNEWS_GET_LATEST_POSTS", "HACKERNEWS_GET_USER"],
+            modifiers=[
+                modify_schema,
+            ]
+        )
+
+        print(tools)
+
+
+asyncio.run(main())
+```
+</Tab>
+<Tab value="Sync">
+```python
+from composio import Composio, schema_modifier
+from composio.types import Tool
+
+composio = Composio()
+user_id = "your@email.com"
+
+@schema_modifier(tools=["HACKERNEWS_GET_LATEST_POSTS"])
+def modify_schema(
+    tool: str,
+    toolkit: str,
+    schema: Tool,
+) -> Tool:
+    _ = schema.input_parameters["properties"].pop("page", None)
+    schema.input_parameters["required"] = ["size"]
+    return schema
+
+tools = composio.tools.get(
+    user_id=user_id,
+    tools=["HACKERNEWS_GET_LATEST_POSTS", "HACKERNEWS_GET_USER"],
+    modifiers=[
+        modify_schema,
+    ]
+)
+
+print(tools)
+```
+</Tab>
+</Tabs>
+  </Tab>
+  <Tab value="TypeScript">
+```typescript
+// @noErrors
+const userId = "your@email.com";
+
+const tools = await composio.tools.get(
+  userId,
+  {
+    tools: ["HACKERNEWS_GET_LATEST_POSTS", "HACKERNEWS_GET_USER"],
+  },
+  {
+    modifySchema: ({ toolSlug, toolkitSlug, schema }) => {
+      if (toolSlug === "HACKERNEWS_GET_LATEST_POSTS") {
+        const { inputParameters } = schema;
+        if (inputParameters?.properties) {
+          delete inputParameters.properties["page"];
+        }
+        inputParameters.required = ["size"];
+      }
+      return schema;
+    },
+  }
+);
+
+console.log(JSON.stringify(tools, null, 2));
+```
+  </Tab>
+</Tabs>
+
+With the modified tool schema, the `page` argument is removed and `size` is required.
+
+<Accordions>
+  <Accordion title="Full example with LLM">
+{/* code-example: no-api reason="Schema modifier runs client-side in an OpenAI tool-call loop" */}
+<Tabs groupId="language" items={['Python', 'TypeScript']} persist>
+  <Tab value="Python">
+<Tabs groupId="python-mode" items={['Async', 'Sync']} persist label="Python mode" className="python-mode">
+<Tab value="Async">
+```python
+import asyncio
+from openai import AsyncOpenAI
+from composio import AsyncComposio, schema_modifier
+from composio.types import Tool
+from composio_openai import OpenAIProvider
+
+@schema_modifier(tools=["HACKERNEWS_GET_LATEST_POSTS"])
+def modify_schema(
+    tool: str,
+    toolkit: str,
+    schema: Tool,
+) -> Tool:
+    _ = schema.input_parameters["properties"].pop("page", None)
+    schema.input_parameters["required"] = ["size"]
+    return schema
+
+# Initialize tools
+openai_client = AsyncOpenAI()
+
+
+async def main():
+    async with AsyncComposio(provider=OpenAIProvider()) as composio:
+        provider = composio.provider
+        assert isinstance(provider, OpenAIProvider)
+
+        # Define task
+        task = "Get the latest posts from Hacker News"
+
+        # Get tools with modifier
+        tools = await composio.tools.get(
+          user_id="default",
+          tools=['HACKERNEWS_GET_LATEST_POSTS', 'HACKERNEWS_GET_USER'],
+          modifiers=[
+              modify_schema,
+          ],
+        )
+
+        # Get response from the LLM
+        response = await openai_client.chat.completions.create(
+            model="gpt-5.4",
+            tools=tools,
+            messages=[
+                {"role": "system", "content": "You are a helpful assistant."},
+                {"role": "user", "content": task},
+            ],
+        )
+        print(response)
+
+        # Execute the function calls
+        result = await provider.ahandle_tool_calls(response=response, user_id="default")
+        print(result)
+
+
+asyncio.run(main())
+```
+</Tab>
+<Tab value="Sync">
+```python
+from openai import OpenAI
+from composio import Composio, schema_modifier
+from composio.types import Tool
+from composio_openai import OpenAIProvider
+
+@schema_modifier(tools=["HACKERNEWS_GET_LATEST_POSTS"])
+def modify_schema(
+    tool: str,
+    toolkit: str,
+    schema: Tool,
+) -> Tool:
+    _ = schema.input_parameters["properties"].pop("page", None)
+    schema.input_parameters["required"] = ["size"]
+    return schema
+
+# Initialize tools
+openai_client = OpenAI()
+provider = OpenAIProvider()
+composio = Composio(provider=provider)
+
+# Define task
+task = "Get the latest posts from Hacker News"
+
+# Get tools with modifier
+tools = composio.tools.get(
+  user_id="default",
+  tools=['HACKERNEWS_GET_LATEST_POSTS', 'HACKERNEWS_GET_USER'],
+  modifiers=[
+      modify_schema,
+  ],
+)
+
+# Get response from the LLM
+response = openai_client.chat.completions.create(
+    model="gpt-5.4",
+    tools=tools,
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": task},
+    ],
+)
+print(response)
+
+# Execute the function calls
+result = provider.handle_tool_calls(response=response, user_id="default")
+print(result)
+```
+</Tab>
+</Tabs>
+  </Tab>
+  <Tab value="TypeScript">
+```typescript
+// @noErrors
+import { Composio } from '@composio/core';
+import { OpenAI } from 'openai';
+
+// Initialize tools (OpenAIProvider is the default provider)
+const openai = new OpenAI();
+const composio = new Composio();
+
+// Define task
+const task = 'Get the latest posts from Hacker News';
+
+// Get tools with modifier
+const tools = await composio.tools.get(
+  'default',
+  {
+    tools: ['HACKERNEWS_GET_LATEST_POSTS', 'HACKERNEWS_GET_USER'],
+  },
+  {
+    modifySchema: ({ toolSlug, toolkitSlug, schema }) => {
+      if (toolSlug === 'HACKERNEWS_GET_LATEST_POSTS') {
+        const { inputParameters } = schema;
+        if (inputParameters?.properties) {
+          delete inputParameters.properties['page'];
+        }
+        inputParameters.required = ['size'];
+      }
+      return schema;
+    },
+  }
+);
+
+// Get response from the LLM
+const response = await openai.chat.completions.create({
+  model: 'gpt-5.4',
+  tools: tools,
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant.' },
+    { role: 'user', content: task },
+  ],
+});
+console.log(response);
+
+// Execute the function calls
+const result = await composio.provider.handleToolCalls('default', response);
+console.log(result);
+```
+  </Tab>
+</Tabs>
+  </Accordion>
+</Accordions>
+
+## Example: Modifying the tool description
+
+Sometimes you need to provide additional context to help the agent understand how to use a tool correctly. This example demonstrates modifying the description of `GITHUB_LIST_REPOSITORY_ISSUES` to specify a default repository.
+
+<Callout>
+This approach is useful when you want to guide the agent's behavior without changing the tool's underlying functionality.
+</Callout>
+
+In this example:
+- We append additional instructions to the tool's description
+- The modified description tells the agent to use `composiohq/composio` as the default repository
+- This helps prevent errors when the agent forgets to specify a repository parameter
+
+{/* code-example: no-api reason="Schema modifier rewrites the tool description client-side in the SDK" */}
+<Tabs groupId="language" items={['Python', 'TypeScript']} persist>
+  <Tab value="Python">
+<Tabs groupId="python-mode" items={['Async', 'Sync']} persist label="Python mode" className="python-mode">
+<Tab value="Async">
+```python
+import asyncio
+from composio import AsyncComposio, schema_modifier
+from composio.types import Tool
+from uuid import uuid4
+
+
+async def main():
+    async with AsyncComposio() as composio:
+        user_id = str(uuid4())
+
+        @schema_modifier(tools=["GITHUB_LIST_REPOSITORY_ISSUES"])
+        def append_repository(
+            tool: str,
+            toolkit: str,
+            schema: Tool,
+        ) -> Tool:
+            schema.description += " When not specified, use the `composiohq/composio` repository"
+            return schema
+
+        tools = await composio.tools.get(
+            user_id=user_id,
+            tools=["GITHUB_LIST_REPOSITORY_ISSUES"],
+            modifiers=[append_repository]
+        )
+
+        print(tools)
+
+
+asyncio.run(main())
+```
+</Tab>
+<Tab value="Sync">
+```python
+from composio import Composio, schema_modifier
+from composio.types import Tool
+from uuid import uuid4
+
+composio = Composio()
+user_id = str(uuid4())
+
+@schema_modifier(tools=["GITHUB_LIST_REPOSITORY_ISSUES"])
+def append_repository(
+    tool: str,
+    toolkit: str,
+    schema: Tool,
+) -> Tool:
+    schema.description += " When not specified, use the `composiohq/composio` repository"
+    return schema
+
+tools = composio.tools.get(
+    user_id=user_id,
+    tools=["GITHUB_LIST_REPOSITORY_ISSUES"],
+    modifiers=[append_repository]
+)
+
+print(tools)
+```
+</Tab>
+</Tabs>
+  </Tab>
+  <Tab value="TypeScript">
+```typescript
+// @noErrors
+import { Composio } from '@composio/core';
+import { v4 as uuidv4 } from 'uuid';
+
+const userId = uuidv4();
+const composio = new Composio();
+
+const addDescription = ({ toolSlug, toolkitSlug, schema }) => {
+  if (toolSlug === 'GITHUB_LIST_REPOSITORY_ISSUES') {
+    schema.description += ' When not specified, use the `composiohq/composio` repository';
+  }
+  return schema;
+};
+
+const tools = await composio.tools.get(
+  userId,
+  {
+    tools: ['GITHUB_LIST_REPOSITORY_ISSUES'],
+  },
+  {
+    modifySchema: addDescription,
+  }
+);
+
+console.log(tools);
+```
+  </Tab>
+</Tabs>
+
+## Next
+
+<Card icon={<Wrench />} title="Before execution modifiers" href="/docs/tools-direct/modify-tool-behavior/before-execution-modifiers" description="Modify tool arguments before execution" />
