@@ -1,10 +1,10 @@
 # All Skills In One
 
-Kho lưu trữ tổng hợp **78 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
+Kho lưu trữ tổng hợp **79 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
 
 ## 🧭 Điều Hướng & ⭐ Bộ Lọc Ngôi Sao
 
-**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (12)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (11)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
+**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (13)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (11)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
 
 ---
 
@@ -59,7 +59,7 @@ Kho lưu trữ tổng hợp **78 bộ AI Skills, framework và công cụ phát 
 
 ### 🎨 Thiết Kế UI/UX, Đồ Họa & Frontend 3D
 
-*Hệ thống thiết kế (Design System), quy tắc thẩm mỹ chống giao diện AI rập khuôn, vẽ sơ đồ kỹ thuật, hoạt ảnh web và đồ họa 3D.* (**12 bộ skills**)
+*Hệ thống thiết kế (Design System), quy tắc thẩm mỹ chống giao diện AI rập khuôn, vẽ sơ đồ kỹ thuật, hoạt ảnh web và đồ họa 3D.* (**13 bộ skills**)
 
 | # | Repository | Stars | Author | Primary Focus | Key Features |
 |---|------------------------|-------:|---------|---------------|--------------|
@@ -75,6 +75,7 @@ Kho lưu trữ tổng hợp **78 bộ AI Skills, framework và công cụ phát 
 | 10 | [Astryx](astryx) | ⭐ 36,232 | [@meta](https://github.com/meta/astryx) | Open-source design system | Hơn 150 component React 19 chuẩn trợ năng (accessible), dùng StyleX, trung lập giao diện, thiết kế cho cả người và AI agent |
 | 11 | [React Three Fiber](react-three-fiber) | ⭐ 34,339 | [@pmndrs](https://github.com/pmndrs/react-three-fiber) | React renderer for Three.js | Xây dựng cảnh 3D Three.js theo kiểu khai báo bằng React components, hooks và hệ sinh thái pmndrs |
 | 12 | [GSAP](gsap) | ⭐ 32,216 | [@greensock](https://github.com/greensock/GSAP) | High-performance JS animation | Nền tảng animation hiệu năng cao: timeline, scroll trigger, biến hình SVG cho mọi thành phần JavaScript trên trình duyệt |
+| 13 | [Magic MCP (21st.dev)](magic-mcp) | ⭐ 7,116 | [@21st-dev](https://github.com/21st-dev/magic-mcp) | AI UI component generator & MCP | Tìm kiếm hơn 10.000 component React/Tailwind, tạo giao diện UI mới bằng AI trực tiếp trong Cursor / Claude Code / Windsurf thông qua 21st MCP |
 
 ### 🎬 Sản Xuất Video, Âm Thanh & Đa Phương Tiện
 
