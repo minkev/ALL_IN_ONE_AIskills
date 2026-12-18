@@ -1,10 +1,10 @@
 # All Skills In One
 
-Kho lưu trữ tổng hợp **79 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
+Kho lưu trữ tổng hợp **76 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
 
 ## 🧭 Điều Hướng & ⭐ Bộ Lọc Ngôi Sao
 
-**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (13)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (11)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
+**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (6)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (13)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (11)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
 
 ---
 
@@ -43,7 +43,7 @@ Kho lưu trữ tổng hợp **79 bộ AI Skills, framework và công cụ phát 
 
 ### 🛡️ An Ninh Mạng, Pentest & Red Teaming
 
-*Bộ skill kiểm thử xâm nhập (pentest), săn lỗi bảo mật (bug hunting), đánh giá an toàn mã nguồn, OSINT và tài nguyên Red Team / Blue Team.* (**9 bộ skills**)
+*Bộ skill kiểm thử xâm nhập (pentest), săn lỗi bảo mật (bug hunting), đánh giá an toàn mã nguồn, OSINT và tài nguyên Red Team / Blue Team.* (**6 bộ skills**)
 
 | # | Repository | Stars | Author | Primary Focus | Key Features |
 |---|------------------------|-------:|---------|---------------|--------------|
@@ -53,9 +53,6 @@ Kho lưu trữ tổng hợp **79 bộ AI Skills, framework và công cụ phát 
 | 4 | [Claude BugHunter](Claude-BugHunter) | ⭐ 38,301 | [@elementalsouls](https://github.com/elementalsouls/Claude-BugHunter) | Bug hunting & red-team skill bundle | 85 skills, 16 lệnh gạch chéo và 681 mẫu payload công khai phục vụ săn lỗi bảo mật (bug hunting) và red team tự động |
 | 5 | [Anthropic Cybersecurity Skills](Anthropic-Cybersecurity-Skills) | ⭐ 37,541 | [@mukul975](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) | Standardized cybersecurity operations | 817 skills thuộc 29 lĩnh vực bảo mật; ánh xạ theo chuẩn MITRE ATT&CK, NIST CSF 2.0, D3FEND, NIST AI RMF |
 | 6 | [Decepticon](Decepticon) | ⭐ 13,188 | [@BitterSecurity](https://github.com/BitterSecurity/Decepticon) | Autonomous Hacking Agent | Agent tấn công tự động được thiết kế chuyên biệt cho các chiến dịch red team |
-| 7 | [Atomic Red Team](atomic-red-team) | ⭐ 13,003 | [@redcanaryco](https://github.com/redcanaryco/atomic-red-team) | Detection testing & ATT&CK simulation | Các bài kiểm thử phát hiện mối đe dọa nhỏ gọn, dễ triển khai dựa trên khung MITRE ATT&CK |
-| 8 | [Red Teaming Toolkit](Red-Teaming-Toolkit) | ⭐ 10,952 | [@infosecn1nja](https://github.com/infosecn1nja/Red-Teaming-Toolkit) | Red team offensive tools | Tổng hợp các công cụ bảo mật tấn công mã nguồn mở tiên tiến dành cho red teamer và threat hunter |
-| 9 | [Nishang](nishang) | ⭐ 10,263 | [@samratashok](https://github.com/samratashok/nishang) | Offensive PowerShell | Framework PowerShell cùng bộ sưu tập script/payload phục vụ kiểm thử xâm nhập và bảo mật tấn công |
 
 ### 🎨 Thiết Kế UI/UX, Đồ Họa & Frontend 3D
 
