@@ -1,10 +1,10 @@
 # All Skills In One
 
-Kho lưu trữ tổng hợp **77 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
+Kho lưu trữ tổng hợp **78 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
 
 ## 🧭 Điều Hướng & ⭐ Bộ Lọc Ngôi Sao
 
-**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (12)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (10)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
+**Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (12)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (11)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
 
 ---
 
@@ -78,7 +78,7 @@ Kho lưu trữ tổng hợp **77 bộ AI Skills, framework và công cụ phát 
 
 ### 🎬 Sản Xuất Video, Âm Thanh & Đa Phương Tiện
 
-*Công cụ dựng video bằng mã nguồn/agent, hoạt hình toán học, xử lý đa phương tiện, tổng hợp giọng nói (TTS) và nhận dạng giọng nói (ASR).* (**10 bộ skills**)
+*Công cụ dựng video bằng mã nguồn/agent, hoạt hình toán học, xử lý đa phương tiện, tổng hợp giọng nói (TTS) và nhận dạng giọng nói (ASR).* (**11 bộ skills**)
 
 | # | Repository | Stars | Author | Primary Focus | Key Features |
 |---|------------------------|-------:|---------|---------------|--------------|
@@ -92,6 +92,7 @@ Kho lưu trữ tổng hợp **77 bộ AI Skills, framework và công cụ phát 
 | 8 | [Remotion Agent Skills](remotion-skills) | ⭐ 24,000 | [@remotion-dev](https://github.com/remotion-dev/skills) | Official Remotion skills | Bộ agent skills chuẩn thực hành tốt nhất cho dự án Remotion; cài đặt nhanh qua `npx remotion skills add` |
 | 9 | [Motion Canvas](motion-canvas) | ⭐ 20,946 | [@motion-canvas](https://github.com/motion-canvas/motion-canvas) | Code-driven animation editor | Thư viện TypeScript kết hợp trình chỉnh sửa dùng generator để lập trình video hoạt hình giải thích kiến thức |
 | 10 | [Kokoro](kokoro) | ⭐ 10,799 | [@hexgrad](https://github.com/hexgrad/kokoro) | Lightweight TTS | Thư viện suy luận cho mô hình TTS mã nguồn mở Kokoro-82M (82M tham số), chất lượng tiệm cận mô hình lớn, giấy phép Apache |
+| 11 | [YouTube Agent Skill](youtube-agent-skill) | ⭐ 10,544 | [@Jakeschincariol](https://github.com/Jakeschincariol/youtube-agent-skill) | YouTube channel growth & production | 11 Claude skills vận hành kênh YouTube: viết kịch bản theo 21 công thức hook, kiểm tra tiêu đề + thumbnail, phân tích giữ chân người xem, cắt Shorts và đánh giá độ viral; miễn phí, không cần API key |
 
 ### 🌐 Trình Duyệt, Thu Thập Dữ Liệu Web & SEO
 
