@@ -2,8 +2,6 @@
 
 Kho lưu trữ tổng hợp **77 bộ AI Skills, framework và công cụ phát triển** được sưu tầm và tải về từ nhiều nguồn và tác giả mã nguồn mở uy tín trên GitHub (như Anthropic, Addy Osmani, Meta, ByteDance, Cloudflare, Hugging Face, LangChain, PyTorch, v.v.).
 
-> 👋 **Giới thiệu nhanh:** Chia thành **10 nhóm ngành**, sắp xếp theo số sao giảm dần và ghi nhận đầy đủ tác giả gốc; tên cùng `Primary Focus` giữ **tiếng Anh**, phần mô tả và hướng dẫn dùng **tiếng Việt**.
-
 ## 🧭 Điều Hướng & ⭐ Bộ Lọc Ngôi Sao
 
 **Nhóm ngành:** [💻 Phần Mềm & Coding (12)](#-kỹ-thuật-phần-mềm--coding-agents) · [🤖 Agent & Tự Động Hóa (5)](#-nền-tảng-agent-framework--tự-động-hóa) · [🛡️ An Ninh Mạng (9)](#-an-ninh-mạng-pentest--red-teaming) · [🎨 UI/UX & 3D (12)](#-thiết-kế-uiux-đồ-họa--frontend-3d) · [🎬 Video & Âm Thanh (10)](#-sản-xuất-video-âm-thanh--đa-phương-tiện) · [🌐 Web & SEO (6)](#-trình-duyệt-thu-thập-dữ-liệu-web--seo) · [🔬 Khoa Học & Tri Thức (8)](#-nghiên-cứu-khoa-học-học-thuật--quản-trị-tri-thức) · [📈 Tiếp Thị & Nội Dung (4)](#-tiếp-thị-nội-dung--năng-suất) · [📚 Giáo Dục (5)](#-giáo-dục-lộ-trình-học-tập--giảng-dạy) · [⚙️ ML/DL & LLM (6)](#-hạ-tầng-mldl-backend--đánh-giá-llm) · [📦 Cài Đặt](#-cách-cài-đặt) · [🚀 Sử Dụng](#-cách-sử-dụng)
